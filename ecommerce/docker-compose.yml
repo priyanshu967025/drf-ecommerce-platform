@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  api_gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    container_name: lumina_api_gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+    depends_on:
+      - auth_service
+      - catalog_service
+      - order_service
+      - payment_service
+      - notification_service
+
+  auth_service:
+    build:
+      context: .
+      dockerfile: Dockerfile.auth
+    container_name: lumina_auth_service
+    ports:
+      - "8001:8001"
+    environment:
+      - PORT=8001
+
+  catalog_service:
+    build:
+      context: .
+      dockerfile: Dockerfile.catalog
+    container_name: lumina_catalog_service
+    ports:
+      - "8002:8002"
+    environment:
+      - PORT=8002
+
+  order_service:
+    build:
+      context: .
+      dockerfile: Dockerfile.order
+    container_name: lumina_order_service
+    ports:
+      - "8003:8003"
+    environment:
+      - PORT=8003
+
+  payment_service:
+    build:
+      context: .
+      dockerfile: Dockerfile.payment
+    container_name: lumina_payment_service
+    ports:
+      - "8004:8004"
+    environment:
+      - PORT=8004
+
+  notification_service:
+    build:
+      context: .
+      dockerfile: Dockerfile.notification
+    container_name: lumina_notification_service
+    ports:
+      - "8005:8005"
+    environment:
+      - PORT=8005

@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA — Ultra-Premium Audio & Lifestyle</title>
+    <meta name="description" content="LUMINA is a high-end full-stack e-commerce store with interactive bento design, Gen AI Shopping Assistant, smart search, and instant checkout.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- ═══════════════════ TOP NAVIGATION ═══════════════════ -->
+        <header class="header">
+            <div class="logo-container" onclick="resetFilters()" title="Reset All Filters">
+                <div class="logo-icon">✦</div>
+                <span class="logo-text">LUMINA<span class="logo-highlight">.</span></span>
+            </div>
+
+            <div class="search-bar-wrapper">
+                <div class="search-input-container">
+                    <input type="text" id="searchInput" placeholder="Search products, brands, categories..." onkeydown="if(event.key==='Enter') executeSearch()" oninput="onSearchInput(event)">
+                    <button class="clear-search-btn" id="clearSearchBtn" onclick="clearSearch()" style="display:none;" title="Clear search">✕</button>
+                    <button class="search-btn-circle" onclick="executeSearch()" title="Search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <!-- Theme Switcher Pill -->
+                <div class="theme-switcher-pill">
+                    <button class="theme-btn active" id="btnThemeLight" onclick="setTheme('light')" title="Light Mode">☀️</button>
+                    <button class="theme-btn" id="btnThemeDark" onclick="setTheme('dark')" title="Dark Mode">🌙</button>
+                    <button class="theme-btn" id="btnThemeCyber" onclick="setTheme('cyberpunk')" title="Cyberpunk">⚡</button>
+                </div>
+
+                <!-- Gen AI Assistant Pill Button -->
+                <button class="ai-assistant-nav-btn" onclick="toggleAIChat()" title="Open Gen AI Shopping Assistant">
+                    <span class="ai-sparkle-icon">🤖</span>
+                    <span>LUMINA AI</span>
+                </button>
+
+                <!-- Contact Us / Support Button -->
+                <button class="nav-icon-pill" onclick="openContactModal()" title="Contact Us / Customer Support">
+                    <span class="pill-icon">✉️</span>
+                    <span>Support</span>
+                </button>
+
+                <!-- Favorites Pill -->
+                <button class="nav-icon-pill" onclick="toggleFavoritesOnly()" title="View Favorites">
+                    <span class="pill-icon">❤️</span>
+                    <span class="cart-badge-count" id="favBadge">0</span>
+                </button>
+
+                <!-- Cart Button -->
+                <button class="nav-icon-pill" onclick="toggleCart()" title="View Cart">
+                    <span class="pill-icon">🛍️</span>
+                    <span class="cart-badge-count" id="cartBadge">0</span>
+                </button>
+
+                <!-- Auth: Logged Out State -->
+                <div id="authLoggedOut" class="auth-buttons">
+                    <button class="auth-pill-btn login-btn" onclick="showAuthModal('login')">Login</button>
+                    <button class="auth-pill-btn register-btn" onclick="showAuthModal('register')">Register</button>
+                </div>
+
+                <!-- Auth: Logged In State -->
+                <div id="authLoggedIn" class="user-profile-pill" style="display:none;" onclick="openProfileModal()" title="View Profile & Order History">
+                    <span class="user-name" id="loggedInUsername">User</span>
+                    <div class="user-avatar" id="userAvatarContainer">
+                        <span class="avatar-letter" id="avatarLetter">U</span>
+                    </div>
+                    <button class="logout-btn-small" onclick="event.stopPropagation(); doLogout();" title="Logout">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════════════ BENTO HERO SECTION ═══════════════════ -->
+        <section class="bento-grid">
+            <div class="bento-card bento-hero">
+                <div class="hero-text-content">
+                    <div class="bento-tag">
+                        <span class="tag-icon">✦</span>
+                        <span id="heroTagText">Premium Shopping Experience</span>
+                    </div>
+                    <h1 class="hero-title" id="heroTitle">Sequoia Inspiring<br>Musico<span class="title-period">.</span></h1>
+                    <div class="hero-subblock">
+                        <h4 class="subblock-title" id="heroSubTitle">Clear Sounds</h4>
+                        <p class="subblock-desc" id="heroDesc">Experience next-generation high fidelity audio with our curated collection of premium products.</p>
+                    </div>
+                    <div class="hero-cta-group">
+                        <button class="lime-cta-btn" id="heroCtaBtn" onclick="scrollToProducts()">
+                            <span id="heroCtaText">Explore Collection</span>
+                            <div class="btn-arrow-circle">↗</div>
+                        </button>
+                    </div>
+                    <div class="hero-footer-social">
+                        <span class="social-label">Follow LUMINA:</span>
+                        <div class="social-icons">
+                            <a href="#" class="social-link" title="Twitter / X" onclick="showToast('Follow @LuminaTech on X!', 'info'); return false;">𝕏</a>
+                            <a href="#" class="social-link" title="Instagram" onclick="showToast('Follow @Lumina.Audio on Instagram!', 'info'); return false;">📷</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual-area">
+                    <img src="/static/images/hero_headphones.png" alt="Premium Audio" class="hero-product-img" id="heroImg">
+                    <div class="visual-carousel-controls">
+                        <button class="carousel-btn" onclick="prevHeroItem()" title="Previous Hero Item">&lt;</button>
+                        <button class="carousel-btn" onclick="nextHeroItem()" title="Next Hero Item">&gt;</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-right-stack">
+                <div class="bento-card card-colors">
+                    <h3 class="card-title">Filter By Color</h3>
+                    <div class="color-picker-dots">
+                        <button class="color-dot" style="background-color: #4361ee;" title="Royal Blue" onclick="selectColorFilter('blue', 'Royal Blue', this)"></button>
+                        <button class="color-dot" style="background-color: #ff7b00;" title="Orange" onclick="selectColorFilter('orange', 'Amber Orange', this)"></button>
+                        <button class="color-dot" style="background-color: #2ec4b6;" title="Emerald" onclick="selectColorFilter('emerald', 'Emerald Green', this)"></button>
+                        <button class="color-dot" style="background-color: #e63946;" title="Ruby Red" onclick="selectColorFilter('red', 'Ruby Red', this)"></button>
+                        <button class="color-dot" style="background-color: #4cc9f0;" title="Cyan" onclick="selectColorFilter('cyan', 'Cyber Cyan', this)"></button>
+                    </div>
+                </div>
+                <div class="bento-card card-spotlight-sm" onclick="openFeaturedProduct('Earbuds')">
+                    <div class="spotlight-info"><h3>New Gen<br>X-Bud</h3></div>
+                    <div class="spotlight-visual">
+                        <img src="/static/images/xbud_earbuds.png" alt="X-Bud Earbuds">
+                    </div>
+                    <button class="bento-arrow-btn" title="View Product">↗</button>
+                </div>
+                <div class="bento-card card-spotlight-lg" onclick="openFeaturedProduct('Headphone')">
+                    <div class="spotlight-visual-bg">
+                        <img src="/static/images/spatial_headset.png" alt="Surface Headphone">
+                    </div>
+                    <div class="spotlight-lg-text">
+                        <h3>Light Grey Surface Headphone</h3>
+                        <p>Resting with bass</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lower Bento Row -->
+        <section class="lower-bento-row">
+            <div class="bento-card bento-mini-products">
+                <div class="mini-products-header">
+                    <div><h3>More Products</h3><span class="count-subtitle" id="totalCountSubtitle">42 Premium Items</span></div>
+                    <button class="heart-fav-btn" id="btnToggleFavs" onclick="toggleFavoritesOnly(this)" title="Toggle Favorites Filter">❤️</button>
+                </div>
+                <div class="mini-thumbs-list" id="miniThumbsList"></div>
+            </div>
+            <div class="bento-card bento-stats-card">
+                <div class="user-avatars-row">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="User">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="User">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="User">
+                </div>
+                <div class="stats-badge-circle">
+                    <span class="stats-number">5m+</span>
+                    <span class="stats-label">Customers</span>
+                </div>
+            </div>
+            <div class="bento-card bento-release-card" onclick="filterNewArrivals()">
+                <div class="release-tag">🔥 Popular</div>
+                <h3>New Arrivals Released</h3>
+                <button class="bento-arrow-btn" title="View New Arrivals">↗</button>
+            </div>
+        </section>
+
+        <!-- ═══════════════════ MAIN PRODUCTS SECTION ═══════════════════ -->
+        <section class="products-section" id="productsSection">
+            <div class="section-top-bar">
+                <div class="section-title-box">
+                    <h2 id="productsTitle">Featured Collection</h2>
+                    <p class="section-sub" id="productsSub">Explore our curated catalog of premium products.</p>
+                </div>
+                <div class="category-pills-bar" id="categoryFilters">
+                    <button class="cat-pill active" onclick="filterCategory('all', this)">All Items</button>
+                    <button class="cat-pill" onclick="filterCategory('electronics', this)">⚡ Electronics</button>
+                    <button class="cat-pill" onclick="filterCategory('clothing', this)">👕 Apparel</button>
+                    <button class="cat-pill" onclick="filterCategory('books', this)">📖 Books</button>
+                    <button class="cat-pill" onclick="filterCategory('home', this)">🏠 Home</button>
+                    <button class="cat-pill" onclick="filterCategory('sports', this)">🏋️ Sports</button>
+                    <button class="cat-pill" onclick="filterCategory('beauty', this)">💄 Beauty</button>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <div class="skeleton-card"></div><div class="skeleton-card"></div>
+                <div class="skeleton-card"></div><div class="skeleton-card"></div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════ DEDICATED FULL PRODUCT DETAIL PAGE ═══════════════════ -->
+        <section class="product-detail-page" id="productDetailPage" style="display:none;">
+            <!-- Breadcrumb Bar -->
+            <div class="pdp-top-bar">
+                <button class="pdp-back-btn" onclick="closeProductPage()">
+                    <span class="back-arrow">←</span> <span>Back to Store</span>
+                </button>
+                <div class="pdp-breadcrumb">
+                    <span onclick="closeProductPage()" style="cursor:pointer;">Home</span>
+                    <span class="slash">/</span>
+                    <span id="pdpBreadcrumbCategory">Category</span>
+                    <span class="slash">/</span>
+                    <span id="pdpBreadcrumbTitle" class="active">Product</span>
+                </div>
+            </div>
+
+            <!-- Main PDP Grid -->
+            <div class="pdp-content-grid">
+                <!-- Left Column: Gallery -->
+                <div class="pdp-gallery-column">
+                    <div class="pdp-main-image-frame" id="pdpMainImgFrame">
+                        <span class="pdp-badge-tag" id="pdpTag">FEATURED</span>
+                        <img src="" alt="Product" id="pdpMainImg">
+                    </div>
+                    <div class="pdp-thumbnails-strip" id="pdpThumbnailsStrip"></div>
+                </div>
+
+                <!-- Right Column: Product Details & Purchase Actions -->
+                <div class="pdp-info-column">
+                    <div class="pdp-category-row">
+                        <span class="pdp-category-badge" id="pdpCategory">Category</span>
+                        <div class="pdp-rating-stars">
+                            <span>★ ★ ★ ★ ★</span>
+                            <span class="rating-count" id="pdpRatingCount">(4.9 / 5 • 128 Reviews)</span>
+                        </div>
+                    </div>
+
+                    <h1 class="pdp-title" id="pdpTitle">Product Name</h1>
+                    
+                    <div class="pdp-price-row">
+                        <span class="pdp-current-price" id="pdpPrice">₹0.00</span>
+                        <span class="pdp-original-price" id="pdpOriginalPrice">₹0.00</span>
+                        <span class="pdp-discount-badge" id="pdpDiscountBadge">20% OFF</span>
+                    </div>
+
+                    <p class="pdp-description" id="pdpDescription">Description...</p>
+
+                    <!-- Key Specs Summary -->
+                    <div class="pdp-highlights-grid">
+                        <div class="highlight-item">
+                            <span class="icon">⚡</span>
+                            <div><strong>Ultra Performance</strong><span>High grade drivers</span></div>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="icon">🛡️</span>
+                            <div><strong>2-Year Warranty</strong><span>Full coverage</span></div>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="icon">🚚</span>
+                            <div><strong>Fast Delivery</strong><span>Dispatched in 24 hrs</span></div>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="icon">🔄</span>
+                            <div><strong>30-Day Return</strong><span>Hassle free policy</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Quantity & Action Buttons -->
+                    <div class="pdp-action-box">
+                        <div class="quantity-selector">
+                            <button onclick="changePdpQty(-1)">-</button>
+                            <span id="pdpQtyDisplay">1</span>
+                            <button onclick="changePdpQty(1)">+</button>
+                        </div>
+                        <button class="pdp-add-bag-btn" id="pdpAddBagBtn" onclick="addPdpToCart()">
+                            <span>Add to Shopping Bag</span>
+                            <span class="bag-icon">🛍️</span>
+                        </button>
+                        <button class="pdp-buy-now-btn" onclick="pdpBuyNow()">
+                            <span>Instant Buy Now</span>
+                            <span class="bolt-icon">⚡</span>
+                        </button>
+                    </div>
+
+                    <!-- Stock indicator -->
+                    <div class="pdp-stock-status" id="pdpStockStatus">
+                        <span class="stock-dot"></span> <span>In Stock • Ready to ship</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep Specs & Reviews Section -->
+            <div class="pdp-deep-section">
+                <div class="pdp-tabs-nav">
+                    <button class="pdp-tab active" onclick="switchPdpTab('specs', this)">Technical Specifications</button>
+                    <button class="pdp-tab" onclick="switchPdpTab('reviews', this)">Customer Reviews (128)</button>
+                    <button class="pdp-tab" onclick="switchPdpTab('shipping', this)">Shipping & Guarantee</button>
+                </div>
+
+                <div class="pdp-tab-panel active" id="pdpTabSpecs">
+                    <table class="specs-table">
+                        <tbody id="pdpSpecsBody">
+                            <tr><td>Frequency Response</td><td>20Hz – 40,000Hz (Hi-Res Audio Certified)</td></tr>
+                            <tr><td>Battery & Charging</td><td>up to 45 Hours Playback • Fast Charge 10min = 5hrs</td></tr>
+                            <tr><td>Connectivity</td><td>Bluetooth 5.3 + 3.5mm Aux Low-Latency Cable</td></tr>
+                            <tr><td>Noise Cancellation</td><td>Adaptive Active Noise Cancelling with Transparency Mode</td></tr>
+                            <tr><td>Microphones</td><td>6-Mic AI Environmental Noise Reduction</td></tr>
+                            <tr><td>Materials & Weight</td><td>Aerospace Aluminum & Leatherette • 250g</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pdp-tab-panel" id="pdpTabReviews" style="display:none;">
+                    <div class="reviews-summary-card">
+                        <div class="review-box-rating">
+                            <h2>4.9</h2>
+                            <div class="stars">★★★★★</div>
+                            <p>Based on 128 verified reviews</p>
+                        </div>
+                        <div class="review-bars">
+                            <div class="r-bar"><span>5★</span><div class="bar-fill" style="width:90%;"></div><span>90%</span></div>
+                            <div class="r-bar"><span>4★</span><div class="bar-fill" style="width:8%;"></div><span>8%</span></div>
+                            <div class="r-bar"><span>3★</span><div class="bar-fill" style="width:2%;"></div><span>2%</span></div>
+                        </div>
+                    </div>
+                    <div class="user-reviews-list">
+                        <div class="review-card">
+                            <div class="r-header">
+                                <strong>Ananya Sharma</strong> <span class="verified-tag">✓ Verified Buyer</span>
+                                <span class="r-date">2 days ago</span>
+                            </div>
+                            <div class="stars">★★★★★</div>
+                            <p class="r-text">Absolutely stunning sound quality and build! The active noise cancellation works wonders during travel.</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="r-header">
+                                <strong>Rohan Verma</strong> <span class="verified-tag">✓ Verified Buyer</span>
+                                <span class="r-date">1 week ago</span>
+                            </div>
+                            <div class="stars">★★★★★</div>
+                            <p class="r-text">Premium glassmorphic aesthetic matches the website! Fast delivery and great packing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pdp-tab-panel" id="pdpTabShipping" style="display:none;">
+                    <div class="shipping-info-grid">
+                        <div>
+                            <h4>🚚 Express Courier Shipping</h4>
+                            <p>Free delivery on all orders over ₹5,000 across India. Orders placed before 3 PM are shipped on the same business day.</p>
+                        </div>
+                        <div>
+                            <h4>🛡️ 2-Year Official Warranty</h4>
+                            <p>All LUMINA products include full replacement warranty covering manufacturing defects and hardware issues.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products Section -->
+            <div class="related-products-section">
+                <h3 class="related-title">You Might Also Like</h3>
+                <div class="related-grid" id="pdpRelatedGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Floating Action Button for Gen AI Shopping Assistant -->
+    <button class="floating-ai-fab" onclick="toggleAIChat()" title="Ask LUMINA Gen AI Assistant">
+        <span class="fab-icon">🤖</span>
+        <span class="fab-label">Ask LUMINA AI</span>
+    </button>
+
+    <!-- ═══════════════════ GEN AI SHOPPING ASSISTANT DRAWER ═══════════════════ -->
+    <div class="drawer-overlay" id="aiChatOverlay" onclick="toggleAIChat()"></div>
+    <aside class="ai-chat-drawer" id="aiChatPanel">
+        <div class="drawer-header ai-drawer-header">
+            <div class="drawer-title-box">
+                <h3>🤖 LUMINA AI Assistant</h3>
+                <span class="ai-status-badge">⚡ Powered by Groq LLaMA 3.3 70B</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button class="clear-chat-btn" onclick="clearAIChatHistory()" title="Clear Chat History">🗑️ Clear</button>
+                <button class="close-drawer-btn" onclick="toggleAIChat()">✕</button>
+            </div>
+        </div>
+
+        <!-- Quick Prompt Chips -->
+        <div class="ai-chips-bar">
+            <button class="ai-chip" onclick="sendQuickPrompt('Find noise canceling headphones under $300')">🎧 Headphones under $300</button>
+            <button class="ai-chip" onclick="sendQuickPrompt('Suggest top laptops for programming and design')">💻 Laptops for coding</button>
+            <button class="ai-chip" onclick="sendQuickPrompt('Show me premium apparel and clothing')">👕 Premium apparel</button>
+            <button class="ai-chip" onclick="sendQuickPrompt('Recommend sports and fitness equipment')">🏋️ Sports gear</button>
+        </div>
+
+        <!-- Chat Messages Container -->
+        <div class="chat-messages-body" id="chatMessages">
+            <div class="chat-msg ai-msg">
+                <div class="msg-avatar">🤖</div>
+                <div class="msg-content">
+                    <p>Hello! I'm <strong>LUMINA AI</strong>, your personal Gen AI shopping assistant.</p>
+                    <p>I can help you search products, recommend audio gear & electronics, compare items, and add products directly to your bag!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Input Form -->
+        <div class="chat-drawer-footer">
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Ask LUMINA AI anything (e.g. 'find blue headphones under 200')..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+                <button class="send-chat-btn" id="sendChatBtn" onclick="sendChatMessage()" title="Send Message">
+                    <span>Send</span> ↗
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ═══════════════════ AUTH MODAL (Login / Register) ═══════════════════ -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-content auth-modal">
+            <button class="modal-close" onclick="closeAuthModal()">✕</button>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form-container">
+                <div class="auth-modal-header">
+                    <div class="auth-logo">✦</div>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your LUMINA account</p>
+                </div>
+                <div class="auth-form">
+                    <div class="form-field">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" placeholder="Enter your username" autocomplete="username">
+                    </div>
+                    <div class="form-field">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()">
+                    </div>
+                    <div class="auth-error" id="loginError"></div>
+                    <button class="lime-cta-btn full-width" id="loginSubmitBtn" onclick="doLogin()">
+                        <span>Sign In</span>
+                        <div class="btn-arrow-circle">→</div>
+                    </button>
+                    <p class="auth-switch-text">Don't have an account? <a href="#" onclick="showAuthModal('register'); return false;">Create one</a></p>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form-container" style="display:none;">
+                <div class="auth-modal-header">
+                    <div class="auth-logo">✦</div>
+                    <h2>Create Account</h2>
+                    <p>Join LUMINA for a premium shopping experience</p>
+                </div>
+                <div class="auth-form">
+                    <div class="form-field">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" placeholder="Choose a username" autocomplete="username">
+                    </div>
+                    <div class="form-field">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="your@email.com" autocomplete="email">
+                    </div>
+                    <div class="form-field">
+                        <label for="regPhone">Mobile Phone (for OTP)</label>
+                        <input type="tel" id="regPhone" placeholder="+91 98765 43210" autocomplete="tel">
+                    </div>
+                    <div class="form-field">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Create a strong password" autocomplete="new-password" onkeydown="if(event.key==='Enter') sendOTPForRegister()">
+                    </div>
+                    <div class="auth-error" id="registerError"></div>
+                    <button class="lime-cta-btn full-width" id="registerSubmitBtn" onclick="sendOTPForRegister()">
+                        <span>Send 6-Digit OTP</span>
+                        <div class="btn-arrow-circle">📲</div>
+                    </button>
+                    <p class="auth-switch-text">Already have an account? <a href="#" onclick="showAuthModal('login'); return false;">Sign in</a></p>
+                </div>
+            </div>
+
+            <!-- OTP Verification Form -->
+            <div id="otpForm" class="auth-form-container" style="display:none;">
+                <div class="auth-modal-header">
+                    <div class="auth-logo">📲</div>
+                    <h2>Enter Verification Code</h2>
+                    <p>Enter the 6-digit OTP code dispatched to <span id="otpTargetEmail" style="color:var(--accent-lime); font-weight:700;">user@email.com</span></p>
+                </div>
+                <div class="auth-form">
+                    <div class="form-field">
+                        <label for="otpCodeInput">6-Digit OTP Code</label>
+                        <input type="text" id="otpCodeInput" maxlength="6" placeholder="e.g. 123456" style="letter-spacing:6px; font-size:1.4rem; text-align:center; font-weight:800;" onkeydown="if(event.key==='Enter') verifyOTPAndCompleteRegister()">
+                    </div>
+                    <div class="auth-error" id="otpError"></div>
+                    <button class="lime-cta-btn full-width" id="otpSubmitBtn" onclick="verifyOTPAndCompleteRegister()">
+                        <span>Verify & Activate Account</span>
+                        <div class="btn-arrow-circle">✓</div>
+                    </button>
+                    <p class="auth-switch-text">Didn't receive code? <a href="#" onclick="sendOTPForRegister(); return false;">Resend OTP</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ USER PROFILE & ORDER HISTORY MODAL ═══════════════════ -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content profile-dashboard-modal">
+            <button class="modal-close" onclick="closeProfileModal()">✕</button>
+
+            <div class="profile-header-banner">
+                <div class="profile-avatar-large" id="profileAvatarLetter">U</div>
+                <div class="profile-header-meta">
+                    <h2 id="profileUsername">Valued Customer</h2>
+                    <p id="profileEmail">user@lumina.io</p>
+                    <div class="profile-badges-row">
+                        <span class="p-badge verified">✓ Verified Account</span>
+                        <span class="p-badge tier" id="profileTierBadge">VIP Member</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Stats Summary -->
+            <div class="profile-stats-grid">
+                <div class="p-stat-card">
+                    <span class="stat-icon">🛍️</span>
+                    <div>
+                        <strong id="statTotalOrders">0</strong>
+                        <span>Total Orders</span>
+                    </div>
+                </div>
+                <div class="p-stat-card">
+                    <span class="stat-icon">💰</span>
+                    <div>
+                        <strong id="statTotalSpent">₹0.00</strong>
+                        <span>Total Spent</span>
+                    </div>
+                </div>
+                <div class="p-stat-card">
+                    <span class="stat-icon">🚚</span>
+                    <div>
+                        <strong id="statSavedAddress">Default</strong>
+                        <span>Primary Address</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Nav -->
+            <div class="profile-tabs-nav">
+                <button class="prof-tab active" onclick="switchProfileTab('orders', this)">📦 Order History</button>
+                <button class="prof-tab" onclick="switchProfileTab('details', this)">👤 Account Settings</button>
+            </div>
+
+            <!-- Tab Panel: Order History -->
+            <div class="prof-tab-panel active" id="profTabOrders">
+                <div class="orders-history-list" id="ordersHistoryList">
+                    <div class="empty-orders-state">
+                        <span>📦</span>
+                        <p>No orders placed yet. Explore our collection and make your first purchase!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Panel: Account Settings -->
+            <div class="prof-tab-panel" id="profTabDetails" style="display:none;">
+                <div class="profile-edit-form">
+                    <div class="form-field">
+                        <label for="editProfileAddress">Delivery Address</label>
+                        <input type="text" id="editProfileAddress" placeholder="Flat, Street, City, Pincode">
+                    </div>
+                    <div class="form-field">
+                        <label for="editProfilePhone">Phone Number</label>
+                        <input type="tel" id="editProfilePhone" placeholder="+91 98765 43210">
+                    </div>
+                    <button class="lime-cta-btn" onclick="saveProfileChanges()" style="margin-top:10px;">
+                        <span>Save Account Details</span> ✓
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ CONTACT US SUPPORT MODAL ═══════════════════ -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-content contact-support-modal">
+            <button class="modal-close" onclick="closeContactModal()">✕</button>
+            <div class="contact-header">
+                <div class="contact-icon">✉️</div>
+                <h2>Contact LUMINA Support</h2>
+                <p>Have questions about products, shipping, or warranty? Send us a message and our team will get back to you within 2 hours!</p>
+            </div>
+            <div class="contact-form">
+                <div class="pay-form-row two-col">
+                    <div class="form-field">
+                        <label for="contactName">Your Name</label>
+                        <input type="text" id="contactName" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-field">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail" placeholder="your@email.com">
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="contactSubject">Subject</label>
+                    <input type="text" id="contactSubject" placeholder="Inquiry about Product / Order Warranty">
+                </div>
+                <div class="form-field">
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" rows="4" placeholder="Type your detailed message or order inquiry here..." style="padding:14px; border-radius:12px; border:1px solid var(--border-card); background:var(--card-secondary); color:var(--text-primary); outline:none; font-family:inherit;"></textarea>
+                </div>
+                <button class="lime-cta-btn full-width" onclick="submitContactMessage()">
+                    <span>Send Message</span> ↗
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ SHOPPING BAG DRAWER ═══════════════════ -->
+    <div class="drawer-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-drawer" id="cartPanel">
+        <div class="drawer-header">
+            <div class="drawer-title-box">
+                <h3>🛍️ Shopping Bag</h3>
+                <span class="drawer-count" id="drawerCartCount">0 items</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button class="clear-cart-text-btn" onclick="clearCart()" title="Clear Shopping Bag">Clear</button>
+                <button class="close-drawer-btn" onclick="toggleCart()">✕</button>
+            </div>
+        </div>
+
+        <!-- Free Shipping Meter -->
+        <div class="shipping-progress-box">
+            <div class="shipping-progress-text" id="shippingMeterText">Add ₹5,000 more for Free Express Shipping</div>
+            <div class="shipping-bar-track">
+                <div class="shipping-bar-fill" id="shippingMeterFill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="drawer-items" id="cartItems">
+            <div class="empty-cart-state">
+                <span class="empty-bag-icon">🛍️</span>
+                <h4>Your bag is empty</h4>
+                <p>Browse our collection and add items!</p>
+            </div>
+        </div>
+
+        <div class="drawer-footer" id="cartFooter" style="display:none;">
+            <!-- Promo Code Section -->
+            <div class="promo-code-box">
+                <input type="text" id="promoInput" placeholder="Promo code (e.g. LUMINA10)" onkeydown="if(event.key==='Enter') applyPromoCode()">
+                <button class="promo-btn" onclick="applyPromoCode()">Apply</button>
+            </div>
+            <div class="promo-discount-row" id="promoDiscountRow" style="display:none;">
+                <span>Discount Applied</span>
+                <span class="discount-amount" id="promoDiscountAmount">-₹0.00</span>
+            </div>
+
+            <div class="subtotal-row">
+                <span>Subtotal</span>
+                <span class="subtotal-price" id="cartTotal">₹0.00</span>
+            </div>
+            <div class="shipping-note" id="shippingStatusNote">🚚 Free express shipping applied!</div>
+            <button class="lime-checkout-btn" onclick="doCheckout()">
+                <span>Proceed to Checkout</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ═══════════════════ PRODUCT DETAIL MODAL ═══════════════════ -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content product-detail-modal">
+            <button class="modal-close" onclick="closeProductModal()">✕</button>
+            <div class="modal-product-layout">
+                <div class="modal-product-img" id="modalProductImg"></div>
+                <div class="modal-product-info">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="modal-category" id="modalProductCategory">Electronics</span>
+                        <button class="fav-icon-btn" id="modalFavBtn" onclick="toggleCurrentProductFav()" title="Add to Favorites">🤍</button>
+                    </div>
+                    <h2 class="modal-title" id="modalProductName">Product Name</h2>
+                    <div class="modal-price" id="modalProductPrice">$0.00</div>
+                    <p class="modal-desc" id="modalProductDesc">Description...</p>
+                    <div class="modal-stock" id="modalProductStock">In Stock</div>
+                    <button class="lime-cta-btn full-width" id="modalAddBtn">Add to Bag ↗</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ SECURE PAYMENT GATEWAY MODAL ═══════════════════ -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-content payment-gateway-modal">
+            <button class="modal-close" onclick="closePaymentModal()">✕</button>
+            
+            <div class="payment-modal-header">
+                <div class="payment-brand-badge">
+                    <span class="pay-logo-icon">⚡</span>
+                    <span class="pay-brand-name">LUMINA <span class="pay-highlight">PAY</span></span>
+                </div>
+                <div class="secure-ssl-tag">🔒 256-bit SSL Encrypted</div>
+            </div>
+
+            <div class="payment-grid-layout">
+                <!-- Left Column: Delivery & Payment Options -->
+                <div class="payment-main-form">
+                    <!-- Shipping Address Section -->
+                    <div class="pay-section-box">
+                        <h4 class="pay-section-title">📍 Shipping & Delivery Details</h4>
+                        <div class="pay-form-row two-col">
+                            <div class="form-field">
+                                <label for="payFullName">Full Name</label>
+                                <input type="text" id="payFullName" placeholder="Enter your full name">
+                            </div>
+                            <div class="form-field">
+                                <label for="payPhone">Phone Number</label>
+                                <input type="tel" id="payPhone" placeholder="+91 98765 43210">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="payAddress">Delivery Address</label>
+                            <input type="text" id="payAddress" placeholder="Flat / House No., Street, Landmark">
+                        </div>
+                        <div class="pay-form-row two-col">
+                            <div class="form-field">
+                                <label for="payCity">City / District</label>
+                                <input type="text" id="payCity" placeholder="Bangalore">
+                            </div>
+                            <div class="form-field">
+                                <label for="payPincode">Pincode</label>
+                                <input type="text" id="payPincode" maxlength="6" placeholder="560001">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method Tabs -->
+                    <div class="pay-section-box">
+                        <h4 class="pay-section-title">💳 Select Payment Method</h4>
+                        <div class="payment-methods-tabs">
+                            <button class="pay-tab-btn active" id="tabUPI" onclick="selectPayMethod('upi')">
+                                <span class="tab-icon">📲</span>
+                                <span>UPI & QR</span>
+                            </button>
+                            <button class="pay-tab-btn" id="tabCard" onclick="selectPayMethod('card')">
+                                <span class="tab-icon">💳</span>
+                                <span>Card</span>
+                            </button>
+                            <button class="pay-tab-btn" id="tabNet" onclick="selectPayMethod('netbanking')">
+                                <span class="tab-icon">🏦</span>
+                                <span>NetBanking</span>
+                            </button>
+                            <button class="pay-tab-btn" id="tabCOD" onclick="selectPayMethod('cod')">
+                                <span class="tab-icon">💵</span>
+                                <span>COD</span>
+                            </button>
+                        </div>
+
+                        <!-- Pay Panel: UPI -->
+                        <div class="pay-panel-content" id="panelUPI">
+                            <div class="upi-apps-grid">
+                                <div class="upi-app-card selected" onclick="selectUPIApp(this, 'Google Pay')">
+                                    <span class="upi-icon">🔵</span> <span>Google Pay</span>
+                                </div>
+                                <div class="upi-app-card" onclick="selectUPIApp(this, 'PhonePe')">
+                                    <span class="upi-icon">🟣</span> <span>PhonePe</span>
+                                </div>
+                                <div class="upi-app-card" onclick="selectUPIApp(this, 'Paytm')">
+                                    <span class="upi-icon">🟦</span> <span>Paytm</span>
+                                </div>
+                                <div class="upi-app-card" onclick="selectUPIApp(this, 'BHIM UPI')">
+                                    <span class="upi-icon">🟠</span> <span>BHIM UPI</span>
+                                </div>
+                            </div>
+                            <div class="upi-id-input-box">
+                                <label for="upiIdInput">Or Enter UPI ID / VPA</label>
+                                <div class="upi-input-group">
+                                    <input type="text" id="upiIdInput" placeholder="username@okaxis / mobile@paytm">
+                                    <button class="verify-upi-btn" onclick="verifyUPIId()">Verify</button>
+                                </div>
+                                <span class="upi-verify-status" id="upiVerifyStatus"></span>
+                            </div>
+                        </div>
+
+                        <!-- Pay Panel: Card -->
+                        <div class="pay-panel-content" id="panelCard" style="display:none;">
+                            <div class="credit-card-preview-box">
+                                <div class="card-chip"></div>
+                                <div class="card-number-display" id="cardPreviewNum">•••• •••• •••• ••••</div>
+                                <div class="card-bottom-row">
+                                    <div>
+                                        <div class="card-label">CARD HOLDER</div>
+                                        <div class="card-val" id="cardPreviewName">VALUED CUSTOMER</div>
+                                    </div>
+                                    <div>
+                                        <div class="card-label">EXPIRES</div>
+                                        <div class="card-val" id="cardPreviewExp">12/28</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="4532 1234 5678 9012" maxlength="19" oninput="formatCardNum(this)">
+                            </div>
+                            <div class="pay-form-row two-col">
+                                <div class="form-field">
+                                    <label for="cardExpiry">Expiry Date</label>
+                                    <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" oninput="formatCardExpiry(this)">
+                                </div>
+                                <div class="form-field">
+                                    <label for="cardCvv">CVV Code</label>
+                                    <input type="password" id="cardCvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pay Panel: NetBanking -->
+                        <div class="pay-panel-content" id="panelNetbanking" style="display:none;">
+                            <p class="panel-subtitle">Select Popular Indian Banks</p>
+                            <div class="bank-options-grid">
+                                <label class="bank-card"><input type="radio" name="bank" value="HDFC Bank" checked> <span>🏦 HDFC Bank</span></label>
+                                <label class="bank-card"><input type="radio" name="bank" value="ICICI Bank"> <span>🏦 ICICI Bank</span></label>
+                                <label class="bank-card"><input type="radio" name="bank" value="State Bank of India"> <span>🏦 State Bank of India</span></label>
+                                <label class="bank-card"><input type="radio" name="bank" value="Axis Bank"> <span>🏦 Axis Bank</span></label>
+                            </div>
+                        </div>
+
+                        <!-- Pay Panel: COD -->
+                        <div class="pay-panel-content" id="panelCOD" style="display:none;">
+                            <div class="cod-info-box">
+                                🚚 Pay ₹<span id="codPayAmount">0.00</span> in Cash or via UPI QR when your order arrives at your doorstep.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Order Summary Sidebar -->
+                <div class="payment-order-summary">
+                    <h4 class="pay-summary-heading">Order Summary</h4>
+                    <div class="pay-summary-items-list" id="paySummaryItems"></div>
+
+                    <div class="pay-calculation-rows">
+                        <div class="calc-row"><span>Items Subtotal</span><span id="paySubtotal">₹0.00</span></div>
+                        <div class="calc-row"><span>GST (18% Included)</span><span id="payGst">₹0.00</span></div>
+                        <div class="calc-row"><span>Delivery Charges</span><span class="free-text">FREE</span></div>
+                        <div class="calc-row discount-row" id="payDiscountRow" style="display:none;">
+                            <span>Promo Savings</span><span id="payDiscountAmount">-₹0.00</span>
+                        </div>
+                        <div class="calc-row total-row"><span>Total Payable</span><strong id="payGrandTotal">₹0.00</strong></div>
+                    </div>
+
+                    <button class="pay-submit-btn" id="paySubmitBtn" onclick="processPaymentSubmit()">
+                        <span>Pay</span> <strong id="payBtnAmount">₹0.00</strong> 🔒
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ PAYMENT PROCESSING OVERLAY ═══════════════════ -->
+    <div class="modal-overlay" id="paymentProcessingModal">
+        <div class="modal-content processing-card-modal">
+            <div class="bank-spinner"></div>
+            <h3 class="processing-title" id="processingTitle">Connecting to Bank Gateway...</h3>
+            <p class="processing-subtitle" id="processingSub">Please do not refresh or press back.</p>
+            <div class="processing-steps-progress">
+                <span class="step-dot active" id="step1Dot">1. Initiated</span>
+                <span class="step-dot" id="step2Dot">2. Verifying</span>
+                <span class="step-dot" id="step3Dot">3. Approved</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ TAX INVOICE & ORDER RECEIPT MODAL ═══════════════════ -->
+    <div class="modal-overlay" id="invoiceModal">
+        <div class="modal-content invoice-receipt-modal">
+            <button class="modal-close" onclick="closeInvoiceModal()">✕</button>
+            <div class="invoice-badge-success">✓ PAYMENT SUCCESSFUL</div>
+            
+            <div class="invoice-header-row">
+                <div class="invoice-logo">✦ LUMINA<span>.</span></div>
+                <div class="invoice-meta">
+                    <div>TAX INVOICE / RECEIPT</div>
+                    <div class="inv-no" id="invNumber">INV-LUM-0000</div>
+                    <div class="inv-date" id="invDate">Date: 09 Aug 2026</div>
+                </div>
+            </div>
+
+            <div class="invoice-bill-grid">
+                <div>
+                    <strong>Billed To:</strong>
+                    <div id="invCustomerName">Valued Customer</div>
+                    <div id="invCustomerAddress" style="color:var(--text-muted); font-size:0.85rem;">Bangalore, India</div>
+                </div>
+                <div>
+                    <strong>Payment Details:</strong>
+                    <div>Status: <span style="color:#2ec4b6; font-weight:700;">PAID (Verified)</span></div>
+                    <div>Method: <span id="invPayMethod">UPI (GPay)</span></div>
+                    <div>Transaction ID: <span id="invTxnId" style="font-family:monospace;">TXN98472910</span></div>
+                </div>
+            </div>
+
+            <div class="invoice-table-wrapper">
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Item Description</th>
+                            <th>Qty</th>
+                            <th style="text-align:right;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="invoice-totals-box">
+                <div class="inv-total-line"><span>Grand Total Paid:</span><strong id="invGrandTotal">₹0.00</strong></div>
+            </div>
+
+            <div class="invoice-actions-row">
+                <button class="inv-btn print-btn" onclick="window.print()">🖨️ Print Invoice</button>
+                <button class="inv-btn continue-btn" onclick="closeInvoiceModal()">🛍️ Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
