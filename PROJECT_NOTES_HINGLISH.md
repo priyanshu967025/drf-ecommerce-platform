@@ -1,6 +1,7 @@
 # 🚀 LUMINA — Complete Full-Stack Django + DRF + Gen AI Project Notes (Hinglish Guide)
+**Created & Built by Priyanshu Mishra**
 
-Is document me hum **LUMINA** (Full-Stack Django E-Commerce Platform with Gen AI Shopping Assistant) ke saare concepts, architecture, code files, Django, DRF, aur AI Agent concepts ko zero se master level tak in-depth samjhenge.
+Is document me hum **LUMINA** (Full-Stack Django E-Commerce Platform with Microservices & Gen AI Shopping Assistant) ke saare concepts, architecture, code files, Django, DRF, microservices, aur AI Agent concepts ko zero se master level tak in-depth samjhenge.
 
 ---
 
