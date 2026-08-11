@@ -1,0 +1,2538 @@
+% ═══════════════════════════════════════════════════════════════════════
+% LUMINA — Full-Stack E-Commerce & Microservices Ecosystem
+% Comprehensive In-Depth Study Notes (Hinglish)
+% Author: Priyanshu Mishra
+% ═══════════════════════════════════════════════════════════════════════
+\documentclass[12pt,a4paper]{report}
+
+% ═══════════════════ PACKAGES ═══════════════════
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc, shadows, decorations.markings}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable, listings}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{fontawesome5}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{pifont}
+\usepackage{mdframed}
+\usepackage{float}
+
+% ═══════════════════ COLOR DEFINITIONS ═══════════════════
+\definecolor{luminapurple}{HTML}{7C3AED}
+\definecolor{luminablue}{HTML}{3B82F6}
+\definecolor{luminagreen}{HTML}{10B981}
+\definecolor{luminaorange}{HTML}{F59E0B}
+\definecolor{luminared}{HTML}{EF4444}
+\definecolor{luminadark}{HTML}{1E1B2E}
+\definecolor{luminagray}{HTML}{6B7280}
+\definecolor{codebg}{HTML}{1E1E2E}
+\definecolor{codetext}{HTML}{CDD6F4}
+\definecolor{keywordcolor}{HTML}{CBA6F7}
+\definecolor{stringcolor}{HTML}{A6E3A1}
+\definecolor{commentcolor}{HTML}{6C7086}
+\definecolor{functioncolor}{HTML}{89B4FA}
+\definecolor{importantbg}{HTML}{FEF3C7}
+\definecolor{tipbg}{HTML}{DCFCE7}
+\definecolor{warningbg}{HTML}{FEE2E2}
+\definecolor{notebg}{HTML}{DBEAFE}
+
+% ═══════════════════ LISTING STYLE ═══════════════════
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize\color{codetext},
+    keywordstyle=\color{keywordcolor}\bfseries,
+    stringstyle=\color{stringcolor},
+    commentstyle=\color{commentcolor}\itshape,
+    identifierstyle=\color{codetext},
+    numberstyle=\tiny\color{commentcolor},
+    numbers=left,
+    numbersep=8pt,
+    breaklines=true,
+    frame=none,
+    tabsize=4,
+    showstringspaces=false,
+    xleftmargin=15pt,
+    xrightmargin=5pt,
+    aboveskip=10pt,
+    belowskip=10pt,
+    morekeywords={self, True, False, None, class, def, return, from, import, as},
+}
+
+\lstdefinestyle{jsstyle}{
+    language=Java,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize\color{codetext},
+    keywordstyle=\color{keywordcolor}\bfseries,
+    stringstyle=\color{stringcolor},
+    commentstyle=\color{commentcolor}\itshape,
+    numberstyle=\tiny\color{commentcolor},
+    numbers=left,
+    numbersep=8pt,
+    breaklines=true,
+    frame=none,
+    tabsize=4,
+    showstringspaces=false,
+    xleftmargin=15pt,
+    xrightmargin=5pt,
+    morekeywords={const, let, var, async, await, function, return, if, else, try, catch, finally, for, of, in, class, new, this, export, import, from, default, true, false, null, undefined, typeof, instanceof},
+}
+
+\lstdefinestyle{htmlstyle}{
+    language=HTML,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize\color{codetext},
+    keywordstyle=\color{keywordcolor}\bfseries,
+    stringstyle=\color{stringcolor},
+    commentstyle=\color{commentcolor}\itshape,
+    numberstyle=\tiny\color{commentcolor},
+    numbers=left,
+    numbersep=8pt,
+    breaklines=true,
+    frame=none,
+    tabsize=4,
+    showstringspaces=false,
+    xleftmargin=15pt,
+}
+
+% ═══════════════════ TCOLORBOX STYLES ═══════════════════
+\newtcolorbox{importantbox}[1][]{
+    colback=importantbg,
+    colframe=luminaorange,
+    fonttitle=\bfseries,
+    title={#1},
+    breakable,
+    sharp corners,
+    boxrule=1.5pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+\newtcolorbox{tipbox}[1][]{
+    colback=tipbg,
+    colframe=luminagreen,
+    fonttitle=\bfseries,
+    title={#1},
+    breakable,
+    sharp corners,
+    boxrule=1.5pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+\newtcolorbox{warningbox}[1][]{
+    colback=warningbg,
+    colframe=luminared,
+    fonttitle=\bfseries,
+    title={#1},
+    breakable,
+    sharp corners,
+    boxrule=1.5pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+\newtcolorbox{notebox}[1][]{
+    colback=notebg,
+    colframe=luminablue,
+    fonttitle=\bfseries,
+    title={#1},
+    breakable,
+    sharp corners,
+    boxrule=1.5pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+\newtcolorbox{interviewbox}[1][]{
+    colback=white,
+    colframe=luminapurple,
+    fonttitle=\bfseries\color{white},
+    colbacktitle=luminapurple,
+    title={#1},
+    breakable,
+    sharp corners,
+    boxrule=1.5pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+\newtcolorbox{codebox}[1][]{
+    colback=codebg,
+    colframe=luminadark,
+    fonttitle=\bfseries\color{white},
+    colbacktitle=luminadark,
+    title={#1},
+    breakable,
+    sharp corners,
+    boxrule=1pt,
+    left=2pt, right=2pt, top=4pt, bottom=4pt,
+}
+
+% ═══════════════════ HEADER/FOOTER ═══════════════════
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{luminapurple}{\textbf{LUMINA Project Notes}}}
+\fancyhead[R]{\textcolor{luminagray}{\small Priyanshu Mishra}}
+\fancyfoot[C]{\textcolor{luminagray}{\thepage}}
+\renewcommand{\headrulewidth}{2pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{luminapurple}\leaders\hrule height \headrulewidth\hfill}}
+
+% ═══════════════════ HYPERREF SETUP ═══════════════════
+\hypersetup{
+    colorlinks=true,
+    linkcolor=luminapurple,
+    urlcolor=luminablue,
+    citecolor=luminagreen,
+    pdftitle={LUMINA E-Commerce Project - Complete Study Notes},
+    pdfauthor={Priyanshu Mishra},
+}
+
+% ═══════════════════ TITLE FORMATTING ═══════════════════
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries\color{luminapurple}}
+{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+\titleformat{\section}
+{\normalfont\Large\bfseries\color{luminablue}}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries\color{luminadark}}
+{\thesubsection}{1em}{}
+
+% ═══════════════════════════════════════════════════════
+% DOCUMENT BEGIN
+% ═══════════════════════════════════════════════════════
+\begin{document}
+
+% ═══════════════════ TITLE PAGE ═══════════════════
+\begin{titlepage}
+\begin{center}
+\vspace*{1cm}
+
+\begin{tikzpicture}
+\node[fill=luminapurple, text=white, rounded corners=15pt, minimum width=12cm, minimum height=3cm, font=\Huge\bfseries] {LUMINA};
+\end{tikzpicture}
+
+\vspace{0.5cm}
+{\LARGE\textcolor{luminapurple}{\textbf{Full-Stack E-Commerce \& Microservices Ecosystem}}}
+
+\vspace{0.3cm}
+{\large\textcolor{luminagray}{Django REST Framework + AI Engine + 6-Microservice Architecture}}
+
+\vspace{1.5cm}
+
+\begin{tikzpicture}
+\draw[luminapurple, ultra thick, rounded corners=10pt] (0,0) rectangle (14,6);
+\node[text width=13cm, align=center] at (7,3) {
+    {\Large\textbf{Comprehensive In-Depth Study Notes}}\\[12pt]
+    {\large Complete Project Analysis, Code Walkthrough,}\\[6pt]
+    {\large Architecture Diagrams, aur Interview Questions}\\[12pt]
+    {\normalsize \textcolor{luminagray}{Language: Hinglish (Hindi + English Mix)}}\\[6pt]
+    {\normalsize \textcolor{luminagray}{90+ Pages | 200+ Interview Questions}}
+};
+\end{tikzpicture}
+
+\vspace{1.5cm}
+
+{\Large\textbf{Author: Priyanshu Mishra}}\\[8pt]
+{\large\textcolor{luminagray}{GitHub: @priyanshu967025}}\\[4pt]
+{\large\textcolor{luminagray}{Email: priyanshumis75@gmail.com}}
+
+\vspace{1cm}
+
+{\large\textcolor{luminagray}{Tech Stack: Python 3.12 | Django 5.1 | DRF | LangGraph | Groq LLaMA 3.3 70B}}\\[4pt]
+{\large\textcolor{luminagray}{Sentence Transformers | SimpleJWT | Docker | SQLite/PostgreSQL}}
+
+\vfill
+{\textcolor{luminagray}{\today}}
+\end{center}
+\end{titlepage}
+
+% ═══════════════════ TABLE OF CONTENTS ═══════════════════
+\tableofcontents
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 1: PROJECT OVERVIEW
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Project Overview -- LUMINA Kya Hai?}
+
+\section{Introduction}
+LUMINA ek \textbf{production-ready, full-stack E-Commerce platform} hai jo \textbf{Priyanshu Mishra} ne from scratch build kiya hai. Ye project actually do major architectures ko combine karta hai:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Monolithic Django Backend} -- Ek single Django application jo saare core features handle karti hai (products, cart, orders, users, authentication)
+    \item \textbf{6-Microservice Distributed Backend} -- Independent Python HTTP servers jo specific domain responsibilities handle karte hain
+    \item \textbf{AI Engine} -- LangGraph-based AI Shopping Assistant jo Groq LLaMA 3.3 70B LLM use karta hai semantic search aur conversational shopping ke liye
+\end{enumerate}
+
+\begin{importantbox}[Key Highlight]
+Is project mein teen advanced Gen AI concepts use hue hain:
+\begin{itemize}
+    \item \textbf{LangGraph StateGraph} -- Multi-step AI agent reasoning
+    \item \textbf{Sentence Transformers (all-MiniLM-L6-v2)} -- Product vector embeddings
+    \item \textbf{MCP (Model Context Protocol) Tools} -- LLM ko Django ORM se connect karta hai
+\end{itemize}
+\end{importantbox}
+
+\section{Project ka Purpose aur Scope}
+
+Is project ka main purpose hai ek \textbf{enterprise-grade e-commerce solution} banana jo:
+
+\begin{itemize}
+    \item Real-world production deployment ke liye ready ho (Render.com, Docker support)
+    \item Modern AI capabilities integrate kare (semantic search, chatbot shopping assistant)
+    \item Microservices architecture ka practical implementation dikhaye
+    \item Indian Rupee (INR) localization ke saath Indian market ke liye tailor ho
+    \item Beautiful glassmorphism dark UI ke saath premium UX provide kare
+\end{itemize}
+
+\section{Technology Stack -- Complete Breakdown}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Layer} & \textbf{Technologies Used} \\
+\hline
+Backend Framework & Python 3.12, Django 5.1, Django REST Framework \\
+\hline
+Authentication & SimpleJWT (JSON Web Tokens), PyJWT \\
+\hline
+AI/ML Engine & LangGraph, LangChain, Groq LLaMA 3.3 70B \\
+\hline
+Embeddings & Sentence Transformers (all-MiniLM-L6-v2), NumPy \\
+\hline
+Frontend & HTML5, Vanilla JavaScript (ES6+), CSS3 (Custom Properties) \\
+\hline
+Database & SQLite3 (dev) / PostgreSQL (production) \\
+\hline
+API Documentation & drf-yasg (Swagger UI + ReDoc) \\
+\hline
+Deployment & Gunicorn, WhiteNoise, Docker, Docker Compose \\
+\hline
+Cloud Platform & Render.com (PaaS) \\
+\hline
+CORS & django-cors-headers \\
+\hline
+Environment & python-dotenv (.env file management) \\
+\hline
+\end{tabularx}
+\caption{LUMINA Technology Stack}
+\end{table}
+
+\section{High-Level Architecture Diagram}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={rectangle, draw=luminapurple, fill=luminapurple!10, rounded corners=8pt, minimum width=3.5cm, minimum height=1.2cm, align=center, font=\small\bfseries},
+    bigbox/.style={rectangle, draw=luminablue, fill=luminablue!10, rounded corners=8pt, minimum width=4.5cm, minimum height=1.5cm, align=center, font=\small\bfseries},
+    aibox/.style={rectangle, draw=luminagreen, fill=luminagreen!10, rounded corners=8pt, minimum width=3.5cm, minimum height=1.2cm, align=center, font=\small\bfseries},
+    dbbox/.style={cylinder, draw=luminaorange, fill=luminaorange!10, minimum width=2.5cm, minimum height=1.5cm, shape border rotate=90, aspect=0.25, align=center, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=3mm]}, thick, luminadark},
+]
+
+% Frontend
+\node[bigbox, fill=luminapurple!15] (frontend) {Frontend (HTML/JS/CSS)\\Glassmorphism UI};
+
+% Django Backend
+\node[bigbox, below=1.5cm of frontend, fill=luminablue!15] (django) {Django REST Framework\\Monolithic Backend};
+
+% AI Engine
+\node[aibox, right=2cm of django] (ai) {AI Engine\\LangGraph Agent};
+
+% Embeddings
+\node[aibox, below=1cm of ai] (embed) {Embeddings\\Sentence Transformers};
+
+% Database
+\node[dbbox, left=2cm of django] (db) {SQLite3/\\PostgreSQL};
+
+% Microservices
+\node[box, below=2.5cm of django] (gateway) {API Gateway\\Port 8085};
+
+\node[box, below left=1.5cm and 0.5cm of gateway] (auth) {Auth Service\\Port 8001};
+\node[box, below=1.5cm of gateway] (catalog) {Catalog Service\\Port 8002};
+\node[box, below right=1.5cm and 0.5cm of gateway] (order) {Order Service\\Port 8003};
+
+\node[box, below=1cm of auth] (payment) {Payment Service\\Port 8004};
+\node[box, below=1cm of order] (notif) {Notification\\Port 8005};
+
+% Arrows
+\draw[arrow] (frontend) -- node[right, font=\scriptsize] {REST API} (django);
+\draw[arrow] (django) -- (db);
+\draw[arrow, luminagreen] (django) -- node[above, font=\scriptsize] {AI Chat/Search} (ai);
+\draw[arrow, luminagreen] (ai) -- (embed);
+\draw[arrow, dashed, luminapurple] (frontend) -- ++(6,0) |- node[right, font=\scriptsize, pos=0.25] {Optional} (gateway);
+\draw[arrow] (gateway) -- (auth);
+\draw[arrow] (gateway) -- (catalog);
+\draw[arrow] (gateway) -- (order);
+\draw[arrow, dashed] (auth) -- (payment);
+\draw[arrow, dashed] (order) -- (notif);
+
+\end{tikzpicture}
+\end{center}
+
+\begin{notebox}[Architecture Pattern]
+LUMINA ek \textbf{Hybrid Architecture} follow karta hai -- primary kaam Django Monolith karta hai, aur additional 6 microservices independently deploy ho sakte hain future scaling ke liye. Frontend ek \textbf{Single Page Application (SPA)} hai jo vanilla JS se bani hai bina kisi framework ke.
+\end{notebox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 2: PROJECT STRUCTURE
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Project Structure -- Directory Layout}
+
+\section{Complete Folder Tree}
+
+\begin{codebox}[Project Directory Structure]
+\begin{lstlisting}[style=pythonstyle, language={}]
+drf-ecommerce-platform-main/
+|-- README.md
+|-- .gitignore
+|-- ecommerce/                    # Main Django Project
+    |-- manage.py                 # Django CLI Entry Point
+    |-- .env                      # Environment Variables
+    |-- requirements.txt          # Python Dependencies
+    |-- db.sqlite3                # SQLite Database
+    |-- product_embeddings.json   # AI Vector Embeddings Cache
+    |-- run_microservices.py      # Microservice Orchestrator
+    |-- docker-compose.yml        # Docker Multi-Container Config
+    |-- build.sh                  # Render Deploy Script
+    |-- render.yaml               # Render.com Config
+    |-- Procfile                  # Gunicorn Process File
+    |
+    |-- ecommerce/                # Django Settings Package
+    |   |-- __init__.py
+    |   |-- settings.py           # Main Configuration
+    |   |-- urls.py               # Root URL Router
+    |   |-- wsgi.py               # WSGI Application
+    |   |-- asgi.py               # ASGI Application
+    |
+    |-- core/                     # Core Business Logic App
+    |   |-- models.py             # Database Models (5 Models)
+    |   |-- views.py              # API Views (12 Views)
+    |   |-- serializers.py        # DRF Serializers (7 Serializers)
+    |   |-- urls.py               # Core API Routes
+    |   |-- permissions.py        # Custom Permissions
+    |   |-- admin.py              # Admin Registration
+    |   |-- tests.py              # Unit Tests
+    |
+    |-- ai_engine/                # AI Shopping Assistant App
+    |   |-- agent.py              # LangGraph Agent (StateGraph)
+    |   |-- embeddings.py         # Vector Embedding Engine
+    |   |-- mcp_tools.py          # MCP Tools for Agent
+    |   |-- views.py              # AI API Endpoints
+    |   |-- urls.py               # AI URL Routes
+    |   |-- signals.py            # Django Signals (Auto-Embed)
+    |   |-- apps.py               # App Configuration
+    |
+    |-- services/                 # 6 Microservices
+    |   |-- api_gateway/main.py   # Reverse Proxy Gateway
+    |   |-- auth_service/app.py   # Authentication Service
+    |   |-- catalog_service/app.py # Product Catalog
+    |   |-- order_service/app.py  # Order Management
+    |   |-- payment_service/app.py # Payment Processing
+    |   |-- notification_service/app.py # Notifications
+    |
+    |-- templates/
+    |   |-- index.html            # Main SPA Template (930 lines)
+    |
+    |-- static/
+        |-- css/style.css         # Complete CSS (66KB)
+        |-- js/app.js             # Application Logic (1501 lines)
+        |-- images/               # Product Images
+\end{lstlisting}
+\end{codebox}
+
+\begin{tipbox}[Samajhne ka Tarika]
+Django projects mein do levels ka folder hota hai:
+\begin{enumerate}
+    \item \textbf{Outer \texttt{ecommerce/}} -- ye actual Django project hai jahan \texttt{manage.py} hai
+    \item \textbf{Inner \texttt{ecommerce/ecommerce/}} -- ye Django ka settings package hai jahan \texttt{settings.py}, \texttt{urls.py} hai
+\end{enumerate}
+\texttt{core/} aur \texttt{ai\_engine/} -- ye dono Django ``apps'' hain jo apne-apne domain handle karte hain.
+\end{tipbox}
+
+\section{File Size Analysis}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|r|X|}
+\hline
+\textbf{File} & \textbf{Size/Lines} & \textbf{Description} \\
+\hline
+\texttt{index.html} & 930 lines & Complete SPA frontend template \\
+\texttt{style.css} & 66,500 bytes & Full CSS with 3 themes \\
+\texttt{app.js} & 1,501 lines & Complete frontend application logic \\
+\texttt{agent.py} & 333 lines & LangGraph AI Agent \\
+\texttt{mcp\_tools.py} & 318 lines & 6 MCP Tools definitions \\
+\texttt{views.py} (core) & 307 lines & 12 API view classes \\
+\texttt{serializers.py} & 203 lines & 7 serializer classes \\
+\texttt{embeddings.py} & 193 lines & Vector embedding engine \\
+\texttt{models.py} & 112 lines & 6 database models \\
+\hline
+\end{tabularx}
+\caption{Key File Statistics}
+\end{table}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 3: DJANGO SETTINGS
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Django Settings -- Configuration Deep Dive}
+
+\section{settings.py ka Complete Analysis}
+
+Django ka \texttt{settings.py} file project ki ``Central Nervous System'' hai. Saari configurations yahan define hoti hain.
+
+\subsection{Environment Variables (.env)}
+
+\begin{codebox}[.env File]
+\begin{lstlisting}[style=pythonstyle, language={}]
+# Groq API Key (free at https://console.groq.com/keys)
+GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxxx
+
+# Django Secret Key
+DJANGO_SECRET_KEY=django-insecure-xxxxxxxx
+
+# Debug Mode
+DEBUG=True
+\end{lstlisting}
+\end{codebox}
+
+\begin{warningbox}[Security Warning]
+Production mein \texttt{DEBUG=False} rakhna zaroori hai! \texttt{DEBUG=True} se Django error pages show karta hai jo sensitive info leak kar sakta hai. \texttt{SECRET\_KEY} bhi environment variable se aani chahiye, hardcoded nahi.
+\end{warningbox}
+
+\subsection{Installed Apps Explained}
+
+\begin{codebox}[INSTALLED\_APPS]
+\begin{lstlisting}[style=pythonstyle]
+INSTALLED_APPS = [
+    # Django Built-in Apps
+    'django.contrib.admin',          # Admin panel
+    'django.contrib.auth',           # Authentication system
+    'django.contrib.contenttypes',   # Content type framework
+    'django.contrib.sessions',       # Session framework
+    'django.contrib.messages',       # Messaging framework
+    'django.contrib.staticfiles',    # Static files handling
+    
+    # Third-party Apps
+    'rest_framework',                # Django REST Framework
+    'rest_framework_simplejwt',      # JWT Authentication
+    'rest_framework_simplejwt.token_blacklist',  # Token blacklisting
+    'drf_yasg',                      # Swagger/ReDoc API docs
+    'corsheaders',                   # CORS headers
+    
+    # Project Apps
+    'core',                          # Business logic
+    'ai_engine',                     # AI shopping assistant
+]
+\end{lstlisting}
+\end{codebox}
+
+\begin{importantbox}[Har App ka Role]
+\begin{itemize}
+    \item \textbf{rest\_framework} -- DRF install karta hai, serializers, views, permissions sab iske through aate hain
+    \item \textbf{rest\_framework\_simplejwt} -- JWT token generation aur verification
+    \item \textbf{token\_blacklist} -- Logout ke time token invalidate karna
+    \item \textbf{drf\_yasg} -- Automatic Swagger UI documentation generate karta hai
+    \item \textbf{corsheaders} -- Cross-Origin requests allow karta hai (frontend alag port pe ho toh)
+\end{itemize}
+\end{importantbox}
+
+\subsection{REST Framework Configuration}
+
+\begin{codebox}[REST\_FRAMEWORK Settings]
+\begin{lstlisting}[style=pythonstyle]
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',
+    ],
+}
+\end{lstlisting}
+\end{codebox}
+
+\begin{notebox}[Kya Matlab Hai?]
+\begin{itemize}
+    \item \textbf{Authentication}: Pehle JWT token check hota hai (Bearer token header mein), phir Session check hoti hai (browser cookies). Dono supported hain.
+    \item \textbf{Permissions}: Default mein \texttt{AllowAny} hai matlab bina login ke bhi API access ho sakti hai. Individual views mein permission override hoti hai.
+\end{itemize}
+\end{notebox}
+
+\subsection{JWT (SimpleJWT) Configuration}
+
+\begin{codebox}[SIMPLE\_JWT Settings]
+\begin{lstlisting}[style=pythonstyle]
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(days=1),   # 1 din valid
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),   # 1 din valid
+    'ROTATE_REFRESH_TOKENS': True,    # Har refresh pe naya token
+    'BLACKLIST_AFTER_ROTATION': True,  # Purana token blacklist
+    'ALGORITHM': 'HS256',             # HMAC SHA-256
+    'SIGNING_KEY': SECRET_KEY,        # Django secret key se sign
+    'AUTH_HEADER_TYPES': ('Bearer',), # Header format
+    'USER_ID_FIELD': 'id',
+    'USER_ID_CLAIM': 'user_id',
+}
+\end{lstlisting}
+\end{codebox}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1cm,
+    process/.style={rectangle, draw=luminablue, fill=luminablue!10, rounded corners=5pt, minimum width=3cm, minimum height=0.8cm, align=center, font=\small},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick, luminadark},
+]
+\node[process] (login) {User Login};
+\node[process, right=1.5cm of login] (access) {Access Token\\(1 day valid)};
+\node[process, right=1.5cm of access] (api) {API Request\\(Bearer token)};
+\node[process, below=1cm of access] (refresh) {Refresh Token\\(1 day valid)};
+\node[process, below=1cm of api] (newaccess) {New Access\\Token};
+
+\draw[arrow] (login) -- node[above, font=\scriptsize] {JWT Issue} (access);
+\draw[arrow] (access) -- node[above, font=\scriptsize] {Header mein} (api);
+\draw[arrow, luminared] (api) -- node[right, font=\scriptsize] {Expired?} (newaccess);
+\draw[arrow, luminagreen] (refresh) -- node[above, font=\scriptsize] {Refresh} (newaccess);
+\draw[arrow] (login) |- (refresh);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Middleware Chain}
+
+\begin{codebox}[Middleware Order -- Bahut Important!]
+\begin{lstlisting}[style=pythonstyle]
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',       # 1
+    'whitenoise.middleware.WhiteNoiseMiddleware',           # 2
+    'django.contrib.sessions.middleware.SessionMiddleware', # 3
+    'corsheaders.middleware.CorsMiddleware',                # 4
+    'django.middleware.common.CommonMiddleware',            # 5
+    'django.middleware.csrf.CsrfViewMiddleware',            # 6
+    'django.contrib.auth.middleware.AuthenticationMiddleware', # 7
+    'django.contrib.messages.middleware.MessageMiddleware', # 8
+    'django.middleware.clickjacking.XFrameOptionsMiddleware', # 9
+]
+\end{lstlisting}
+\end{codebox}
+
+\begin{importantbox}[Middleware Order Matters!]
+Django mein middleware ka order bahut zaroori hai:
+\begin{itemize}
+    \item \textbf{SecurityMiddleware} sabse pehle -- HTTPS redirect, HSTS headers
+    \item \textbf{WhiteNoiseMiddleware} -- Static files serve karta hai production mein (Gunicorn ke saath)
+    \item \textbf{CorsMiddleware} -- \texttt{CommonMiddleware} se PEHLE aana chahiye warna CORS kaam nahi karega
+    \item \textbf{CsrfViewMiddleware} -- CSRF protection (POST requests ke liye)
+    \item Request aate time top-to-bottom process hota hai, Response jaate time bottom-to-top
+\end{itemize}
+\end{importantbox}
+
+\section{Interview Questions -- Settings}
+
+\begin{interviewbox}[Interview Questions: Django Settings]
+\begin{enumerate}
+    \item \textbf{Q: Django mein \texttt{SECRET\_KEY} ka kya role hai?}\\
+    \textbf{A:} \texttt{SECRET\_KEY} Django ka cryptographic signing key hai. Ye sessions, CSRF tokens, password reset tokens, aur JWT tokens sign karne ke liye use hota hai. Production mein ise environment variable mein rakhna chahiye aur kabhi git mein commit nahi karna chahiye.
+    
+    \item \textbf{Q: \texttt{ALLOWED\_HOSTS = ['*']} production mein kyun dangerous hai?}\\
+    \textbf{A:} \texttt{['*']} se koi bhi domain se request accept hogi. Attacker HTTP Host header manipulate karke password reset links forge kar sakta hai (Host Header Injection attack). Production mein specific domains list karni chahiye.
+    
+    \item \textbf{Q: Middleware ka order kyun matter karta hai?}\\
+    \textbf{A:} Django middleware ek chain pattern follow karta hai -- request top-to-bottom process hoti hai aur response bottom-to-top. Agar CorsMiddleware CommonMiddleware ke baad aaye toh CORS headers add hone se pehle response send ho jayega aur cross-origin requests fail hongi.
+    
+    \item \textbf{Q: \texttt{ROTATE\_REFRESH\_TOKENS} aur \texttt{BLACKLIST\_AFTER\_ROTATION} ka matlab kya hai?}\\
+    \textbf{A:} \texttt{ROTATE\_REFRESH\_TOKENS=True} matlab jab bhi user refresh token use karega naya access+refresh token pair milega. \texttt{BLACKLIST\_AFTER\_ROTATION=True} matlab purana refresh token immediately invalidate ho jayega. Ye security best practice hai -- agar purana refresh token leak ho jaye toh usable nahi hoga.
+    
+    \item \textbf{Q: WhiteNoise kya karta hai aur kyun zaroori hai?}\\
+    \textbf{A:} WhiteNoise Django application se directly static files (CSS, JS, images) serve karta hai bina Nginx/Apache ke. Production mein \texttt{python manage.py collectstatic} run karke files collect hoti hain aur WhiteNoise unhe compressed format mein serve karta hai with proper cache headers.
+    
+    \item \textbf{Q: \texttt{AUTH\_USER\_MODEL = 'core.CustomUser'} change karne ka kya fayda hai?}\\
+    \textbf{A:} Default Django User model limited hai. Custom User Model se hum extra fields add kar sakte hain jaise \texttt{role}, \texttt{phone\_number}, \texttt{otp\_code}, \texttt{address}. Ye project ke start mein hi set karna chahiye kyunki baad mein change karna migrations mein bahut mushkil hota hai.
+\end{enumerate}
+\end{interviewbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 4: DATABASE MODELS
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Database Models -- Data Layer}
+
+\section{Entity Relationship Diagram}
+
+\begin{center}
+\begin{tikzpicture}[
+    entity/.style={rectangle, draw=luminapurple, fill=luminapurple!10, rounded corners=6pt, minimum width=2.8cm, minimum height=0.9cm, align=center, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick, luminadark},
+    labelstyle/.style={font=\tiny\bfseries, fill=white, draw=luminapurple!30, inner sep=2pt, rounded corners=2pt},
+]
+% Entities Layout
+\node[entity] (user) at (0,4.2) {CustomUser};
+\node[entity] (product) at (6.5,4.2) {Product};
+\node[entity] (contact) at (10.2,4.2) {ContactMessage\\(Independent)};
+
+\node[entity] (cart) at (0,2.1) {Cart};
+\node[entity] (cartitem) at (3.6,2.1) {CartItem};
+
+\node[entity] (order) at (0,0) {Order};
+\node[entity] (orderitem) at (3.6,0) {OrderItem};
+
+% Connections with non-overlapping paths
+\draw[arrow] (user) -- node[labelstyle] {1 : 1} (cart);
+\draw[arrow] (user.west) -- ++(-0.7,0) |- node[labelstyle, pos=0.25] {1 : N} (order.west);
+
+\draw[arrow] (cart) -- node[labelstyle] {M2M} (cartitem);
+\draw[arrow] (cartitem) -- node[labelstyle, pos=0.4] {FK} (product);
+
+\draw[arrow] (order) -- node[labelstyle] {M2M} (orderitem);
+\draw[arrow] (orderitem.east) -- ++(1.2,0) |- node[labelstyle, pos=0.25] {FK} (product.south);
+
+\end{tikzpicture}
+\end{center}
+
+\section{Model 1: CustomUser}
+
+\begin{codebox}[core/models.py -- CustomUser]
+\begin{lstlisting}[style=pythonstyle]
+class CustomUser(AbstractUser):
+    ROLE_CHOICES = (
+        ('admin', 'Admin'),
+        ('customer', 'Customer'),
+    )
+    role = models.CharField(max_length=10, 
+                           choices=ROLE_CHOICES, 
+                           default='customer')
+    address = models.TextField(blank=True, null=True)
+    phone_number = models.CharField(max_length=15, 
+                                   blank=True, null=True)
+    otp_code = models.CharField(max_length=6, 
+                               blank=True, null=True)
+    is_otp_verified = models.BooleanField(default=False)
+    
+    # Avoid reverse accessor clashes
+    groups = models.ManyToManyField(Group,
+        related_name='customuser_set', blank=True)
+    user_permissions = models.ManyToManyField(Permission,
+        related_name='customuser_set', blank=True)
+\end{lstlisting}
+\end{codebox}
+
+\begin{importantbox}[CustomUser Deep Dive]
+\begin{itemize}
+    \item \textbf{AbstractUser} se inherit kiya hai -- iska matlab Django ka default User model ka saara functionality milta hai (username, password, email, is\_staff, is\_active, etc.) PLUS humne extra fields add kiye hain
+    \item \textbf{role field} -- Role-Based Access Control (RBAC) implement karta hai. Admin users products create/edit kar sakte hain, customers sirf view/purchase kar sakte hain
+    \item \textbf{otp\_code} -- Registration ke time 6-digit OTP store hota hai yahan. Verify hone ke baad \texttt{None} set ho jata hai
+    \item \textbf{related\_name='customuser\_set'} -- Ye isliye zaroori hai kyunki Django ka default User model bhi \texttt{groups} aur \texttt{user\_permissions} fields rakhta hai. Bina custom \texttt{related\_name} ke reverse accessor clash hota hai
+\end{itemize}
+\end{importantbox}
+
+\section{Model 2: Product}
+
+\begin{codebox}[core/models.py -- Product]
+\begin{lstlisting}[style=pythonstyle]
+class Product(models.Model):
+    CATEGORY_CHOICES = (
+        ('electronics', 'Electronics'),
+        ('clothing', 'Clothing'),
+        ('books', 'Books'),
+        ('home', 'Home & Kitchen'),
+        ('sports', 'Sports & Outdoors'),
+        ('beauty', 'Beauty & Personal Care'),
+        ('toys', 'Toys & Games'),
+        ('automotive', 'Automotive'),
+        ('grocery', 'Grocery'),
+        ('other', 'Other'),
+    )
+    name = models.CharField(max_length=255)
+    description = models.TextField()
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    stock = models.IntegerField()
+    category = models.CharField(max_length=50, 
+                               choices=CATEGORY_CHOICES)
+    image = models.ImageField(upload_to='products/', 
+                             blank=True, null=True)
+    image_url = models.URLField(max_length=500, 
+                               blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    @property
+    def display_image(self):
+        if self.image:
+            return self.image.url
+        return self.image_url or ''
+
+    @property
+    def embedding_text(self):
+        return (f"{self.name}. {self.description}. "
+                f"Category: {self.get_category_display()}. "
+                f"Price: INR {self.price}")
+\end{lstlisting}
+\end{codebox}
+
+\begin{tipbox}[Important Concepts]
+\begin{itemize}
+    \item \textbf{DecimalField vs FloatField} -- Price ke liye \texttt{DecimalField} use karna best practice hai kyunki \texttt{FloatField} mein floating-point precision errors aate hain. E.g., \texttt{0.1 + 0.2 = 0.30000000000000004} in float
+    \item \textbf{@property decorator} -- Ye Python ka built-in decorator hai jo method ko attribute ki tarah access karne deta hai. \texttt{product.display\_image} call karne pe method execute hoga but bracket nahi lagane padte
+    \item \textbf{embedding\_text property} -- Ye AI engine ke liye hai. Product ka naam, description, category, aur price ko combine karke ek text banata hai jisse vector embedding generate hoti hai
+    \item \textbf{auto\_now\_add} vs \textbf{auto\_now} -- \texttt{auto\_now\_add=True} sirf object create hone pe date set karta hai, \texttt{auto\_now=True} har save pe update karta hai
+\end{itemize}
+\end{tipbox}
+
+\section{Model 3-4: Cart aur CartItem}
+
+\begin{codebox}[Cart \& CartItem Models]
+\begin{lstlisting}[style=pythonstyle]
+class CartItem(models.Model):
+    product = models.ForeignKey(Product, 
+                               on_delete=models.CASCADE)
+    quantity = models.PositiveIntegerField(default=1)
+
+class Cart(models.Model):
+    user = models.OneToOneField(CustomUser, 
+                               on_delete=models.CASCADE)
+    items = models.ManyToManyField(CartItem)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+\end{lstlisting}
+\end{codebox}
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=luminablue, fill=luminablue!10, rounded corners=5pt, minimum width=2.5cm, minimum height=0.8cm, align=center, font=\small},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick},
+]
+\node[box] (user) {CustomUser};
+\node[box, right=2cm of user] (cart) {Cart};
+\node[box, right=2cm of cart] (cartitem) {CartItem};
+\node[box, right=2cm of cartitem] (product) {Product};
+
+\draw[arrow] (user) -- node[above, font=\scriptsize] {OneToOne} (cart);
+\draw[arrow] (cart) -- node[above, font=\scriptsize] {ManyToMany} (cartitem);
+\draw[arrow] (cartitem) -- node[above, font=\scriptsize] {ForeignKey} (product);
+\end{tikzpicture}
+\end{center}
+
+\begin{notebox}[Relationship Samjho]
+\begin{itemize}
+    \item \textbf{OneToOneField} -- Ek user ka sirf ek cart hoga. \texttt{user.cart} se directly access ho jayega
+    \item \textbf{ManyToManyField} -- Ek cart mein multiple CartItems ho sakte hain
+    \item \textbf{ForeignKey} -- Har CartItem ek Product se linked hai. \texttt{on\_delete=CASCADE} matlab product delete hone pe CartItem bhi delete ho jayega
+    \item \textbf{PositiveIntegerField} -- Quantity negative nahi ho sakti (database level validation)
+\end{itemize}
+\end{notebox}
+
+\section{Model 5-6: Order aur OrderItem}
+
+\begin{codebox}[Order \& OrderItem Models]
+\begin{lstlisting}[style=pythonstyle]
+class OrderItem(models.Model):
+    product = models.ForeignKey(Product, 
+                               on_delete=models.CASCADE)
+    quantity = models.PositiveIntegerField()
+    price = models.DecimalField(max_digits=10, 
+                               decimal_places=2)
+
+class Order(models.Model):
+    user = models.ForeignKey(CustomUser, 
+                            on_delete=models.CASCADE)
+    items = models.ManyToManyField(OrderItem)
+    total_price = models.DecimalField(max_digits=10, 
+                                    decimal_places=2)
+    payment_method = models.CharField(max_length=50, 
+                                     default='Card')
+    payment_id = models.CharField(max_length=100, 
+                                 blank=True, null=True)
+    shipping_address = models.TextField(blank=True, 
+                                       null=True)
+    status = models.CharField(max_length=50,
+        choices=[('Pending','Pending'), 
+                 ('Completed','Completed'),
+                 ('Cancelled','Cancelled')],
+        default='Completed')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+\end{lstlisting}
+\end{codebox}
+
+\begin{importantbox}[Order vs Cart -- Key Difference]
+Order aur Cart ka structure similar hai but ek critical difference hai:
+\begin{itemize}
+    \item \textbf{CartItem mein price nahi hai} -- Cart mein product ka current price show hota hai (dynamic)
+    \item \textbf{OrderItem mein price hai} -- Order place hone ke baad price freeze ho jata hai. Agar baad mein product ki price change ho toh purane orders pe effect nahi padega (historical price preservation)
+    \item \textbf{Cart: OneToOne} -- Ek user ka ek cart
+    \item \textbf{Order: ForeignKey} -- Ek user ke multiple orders ho sakte hain
+\end{itemize}
+\end{importantbox}
+
+\section{ContactMessage Model}
+
+\begin{codebox}[ContactMessage Model]
+\begin{lstlisting}[style=pythonstyle]
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=255)
+    email = models.EmailField()
+    subject = models.CharField(max_length=255)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+\end{lstlisting}
+\end{codebox}
+
+\section{Interview Questions -- Models}
+
+\begin{interviewbox}[Interview Questions: Django Models]
+\begin{enumerate}
+    \item \textbf{Q: \texttt{on\_delete=CASCADE} ke alawa aur kya options hain?}\\
+    \textbf{A:} \texttt{PROTECT} (delete prevent karta hai), \texttt{SET\_NULL} (null set karta hai), \texttt{SET\_DEFAULT} (default value set karta hai), \texttt{DO\_NOTHING} (kuch nahi karta -- referential integrity break ho sakti hai), \texttt{SET(value)} (custom value set karta hai).
+    
+    \item \textbf{Q: \texttt{AbstractUser} aur \texttt{AbstractBaseUser} mein kya difference hai?}\\
+    \textbf{A:} \texttt{AbstractUser} mein sab fields ready-made milte hain (username, email, first\_name, last\_name, etc.) aur hum sirf extra fields add karte hain. \texttt{AbstractBaseUser} mein sirf password aur last\_login milta hai -- baaki sab khud define karna padta hai including USERNAME\_FIELD. LUMINA mein \texttt{AbstractUser} use hua hai.
+    
+    \item \textbf{Q: ManyToManyField internally kaise kaam karta hai?}\\
+    \textbf{A:} Django automatically ek intermediate join table create karta hai. E.g., \texttt{cart\_items} table mein \texttt{cart\_id} aur \texttt{cartitem\_id} columns honge. Hum \texttt{through} parameter se custom intermediate table bhi define kar sakte hain extra fields ke saath.
+    
+    \item \textbf{Q: \texttt{DecimalField(max\_digits=10, decimal\_places=2)} ka matlab kya hai?}\\
+    \textbf{A:} Maximum 10 digits store ho sakti hain jismein se 2 decimal places hain. Matlab maximum value 99999999.99 ho sakti hai. Financial calculations ke liye FloatField se better hai kyunki precision maintain hoti hai.
+    
+    \item \textbf{Q: \texttt{@property} decorator ka use kab karte hain?}\\
+    \textbf{A:} Jab humein koi computed/derived value chahiye jo database mein store nahi hoti but model se related hai. Jaise \texttt{display\_image} property check karti hai ki uploaded image hai ya URL hai aur accordingly return karti hai. Ye field jaisi dikhti hai but actually method hai.
+    
+    \item \textbf{Q: \texttt{blank=True} aur \texttt{null=True} mein kya difference hai?}\\
+    \textbf{A:} \texttt{blank=True} form validation level pe hai -- Django admin/forms mein empty submit ho sakta hai. \texttt{null=True} database level pe hai -- database mein NULL value store ho sakti hai. CharField/TextField ke liye sirf \texttt{blank=True} use karna chahiye (empty string store hogi). \texttt{null=True} avoid karna chahiye string fields pe kyunki phir ``no data'' ke liye do values hongi: \texttt{None} aur \texttt{""}.
+    
+    \item \textbf{Q: Agar project start ke baad \texttt{AUTH\_USER\_MODEL} change karein toh kya hoga?}\\
+    \textbf{A:} Bahut mushkil ho jayega! Django migrations pehle se bani hongi jo default User model reference kar rahi hongi. Sab migrations delete karke fresh start karna padega. Isliye \textbf{project ke BILKUL start mein} Custom User Model set karna best practice hai.
+\end{enumerate}
+\end{interviewbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 5: SERIALIZERS
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{DRF Serializers -- Data Transformation Layer}
+
+\section{Serializer Kya Hai?}
+
+\begin{tipbox}[Serializer = Data Translator]
+Django REST Framework mein Serializer ka kaam hai:
+\begin{enumerate}
+    \item \textbf{Serialization}: Django Model Object $\rightarrow$ JSON (API Response ke liye)
+    \item \textbf{Deserialization}: JSON Request Data $\rightarrow$ Validated Python Dict $\rightarrow$ Model Object
+    \item \textbf{Validation}: Incoming data ko validate karna (type checking, required fields, custom rules)
+\end{enumerate}
+Socho ek translator ki tarah -- Python objects ko JSON mein aur JSON ko Python objects mein convert karta hai.
+\end{tipbox}
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=luminapurple, fill=luminapurple!10, rounded corners=5pt, minimum width=2.5cm, minimum height=1cm, align=center, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=3mm]}, thick, luminadark},
+]
+\node[box] (model) {Django Model\\(Python Object)};
+\node[box, right=3cm of model] (serializer) {Serializer\\(Translator)};
+\node[box, right=3cm of serializer] (json) {JSON Data\\(API Response)};
+
+\draw[arrow, luminagreen] (model) -- node[above, font=\scriptsize] {Serialization} (serializer);
+\draw[arrow, luminagreen] (serializer) -- (json);
+\draw[arrow, luminared, bend right=30] (json) -- node[below, font=\scriptsize] {Deserialization} (serializer);
+\draw[arrow, luminared, bend right=30] (serializer) -- (model);
+\end{tikzpicture}
+\end{center}
+
+\section{RegisterSerializer}
+
+\begin{codebox}[RegisterSerializer]
+\begin{lstlisting}[style=pythonstyle]
+class RegisterSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True)
+
+    class Meta:
+        model = User
+        fields = ('username', 'password', 'email', 
+                  'phone_number')
+
+    def create(self, validated_data):
+        user = User.objects.create_user(
+            username=validated_data['username'],
+            email=validated_data['email'],
+            password=validated_data['password'],
+            phone_number=validated_data.get('phone_number','')
+        )
+        return user
+\end{lstlisting}
+\end{codebox}
+
+\begin{importantbox}[Key Points]
+\begin{itemize}
+    \item \textbf{write\_only=True} -- Password response mein KABHI nahi aayega, sirf request mein accept hoga
+    \item \textbf{create\_user()} -- Ye Django ka built-in method hai jo password ko automatically hash karta hai (PBKDF2 by default). Agar \texttt{User.objects.create()} use karein toh password plain text store hoga -- \textbf{BAHUT BADA SECURITY RISK!}
+\end{itemize}
+\end{importantbox}
+
+\section{UserSerializer with Computed Fields}
+
+\begin{codebox}[UserSerializer]
+\begin{lstlisting}[style=pythonstyle]
+class UserSerializer(serializers.ModelSerializer):
+    order_count = serializers.SerializerMethodField()
+    total_spent = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = ('id', 'username', 'email', 'address',
+                  'phone_number', 'is_otp_verified',
+                  'order_count', 'total_spent')
+
+    def get_order_count(self, obj):
+        return Order.objects.filter(user=obj).count()
+
+    def get_total_spent(self, obj):
+        orders = Order.objects.filter(user=obj)
+        total = sum(order.total_price for order in orders)
+        return float(total)
+\end{lstlisting}
+\end{codebox}
+
+\begin{notebox}[SerializerMethodField Explained]
+\texttt{SerializerMethodField} ek read-only field hai jo custom logic se value compute karti hai:
+\begin{itemize}
+    \item Method name convention: \texttt{get\_<field\_name>}
+    \item \texttt{obj} parameter current model instance hai
+    \item \texttt{order\_count} -- Database query karke user ke total orders count karta hai
+    \item \texttt{total\_spent} -- Saare orders ka total\_price sum karta hai
+    \item Ye fields database mein exist nahi karti -- runtime pe calculate hoti hain
+\end{itemize}
+\end{notebox}
+
+\section{OrderSerializer -- Nested Write Operations}
+
+\begin{codebox}[OrderSerializer -- Complex Nested Write]
+\begin{lstlisting}[style=pythonstyle]
+class OrderSerializer(serializers.ModelSerializer):
+    items = OrderItemSerializer(many=True, read_only=True)
+    items_input = serializers.ListField(
+        child=serializers.DictField(), 
+        write_only=True, required=False)
+
+    class Meta:
+        model = Order
+        fields = ('id', 'user', 'items', 'items_input',
+                  'total_price', 'payment_method', 
+                  'payment_id', 'shipping_address', 
+                  'status', 'created_at', 'updated_at')
+        read_only_fields = ('id', 'user', 'created_at',
+                           'updated_at')
+
+    def create(self, validated_data):
+        items_data = validated_data.pop('items_input', [])
+        request = self.context.get('request')
+        user = request.user
+        order = Order.objects.create(user=user, 
+                                    **validated_data)
+        for item_data in items_data:
+            product = Product.objects.get(
+                id=item_data['product_id'])
+            order_item = OrderItem.objects.create(
+                product=product,
+                quantity=item_data['quantity'],
+                price=product.price)
+            order.items.add(order_item)
+            # Stock reduce karo
+            product.stock -= item_data['quantity']
+            product.save(update_fields=['stock'])
+        # Cart clear karo
+        try:
+            cart = Cart.objects.get(user=user)
+            cart.items.all().delete()
+        except Cart.DoesNotExist:
+            pass
+        return order
+\end{lstlisting}
+\end{codebox}
+
+\begin{warningbox}[Dual Field Pattern]
+Notice karo \textbf{items} (read\_only) aur \textbf{items\_input} (write\_only) dono hain:
+\begin{itemize}
+    \item \textbf{GET request} pe \texttt{items} field nested OrderItemSerializer data return karegi (product name, image, etc.)
+    \item \textbf{POST request} pe \texttt{items\_input} accept karegi -- simple dict list jismein \texttt{product\_id} aur \texttt{quantity} hogi
+    \item Ye pattern isliye use hota hai kyunki read aur write ka format alag hota hai
+\end{itemize}
+\end{warningbox}
+
+\section{Interview Questions -- Serializers}
+
+\begin{interviewbox}[Interview Questions: Serializers]
+\begin{enumerate}
+    \item \textbf{Q: \texttt{ModelSerializer} aur \texttt{Serializer} mein kya difference hai?}\\
+    \textbf{A:} \texttt{ModelSerializer} automatically model ke fields se serializer fields generate karta hai aur \texttt{create()} / \texttt{update()} methods default implementation deta hai. \texttt{Serializer} mein sab fields manually define karni padti hain aur create/update khud implement karna padta hai. \texttt{ModelSerializer} essentially ek shortcut hai.
+    
+    \item \textbf{Q: Nested serializer mein write operations kaise handle karte hain?}\\
+    \textbf{A:} DRF by default nested writes support nahi karta. Humein \texttt{create()} method override karke manually handle karna padta hai: pehle parent object create karo, phir nested objects create karke parent se link karo. LUMINA mein \texttt{OrderSerializer.create()} yahi karta hai.
+    
+    \item \textbf{Q: \texttt{write\_only=True} aur \texttt{read\_only=True} ka practical use kya hai?}\\
+    \textbf{A:} \texttt{write\_only} -- jaise password, API keys -- jo sirf input mein chahiye response mein nahi. \texttt{read\_only} -- jaise id, created\_at, computed fields -- jo sirf response mein aate hain, client change nahi kar sakta.
+    
+    \item \textbf{Q: \texttt{validated\_data.pop()} kyun use karte hain create mein?}\\
+    \textbf{A:} \texttt{pop()} se nested/extra data ko validated\_data se nikaal lete hain pehle. Phir \texttt{**validated\_data} se parent object create karte hain. Agar pop na karein toh Django model ko unexpected fields milenge aur error aayegi.
+    
+    \item \textbf{Q: \texttt{update\_fields=['stock']} ka kya fayda hai?}\\
+    \textbf{A:} Ye optimization hai. Bina \texttt{update\_fields} ke Django saare fields ka UPDATE query run karta hai. \texttt{update\_fields} se sirf specified columns update hote hain -- faster query aur race conditions se bachav hota hai.
+\end{enumerate}
+\end{interviewbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 6: VIEWS & API ENDPOINTS
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Views \& API Endpoints -- Request Handling}
+
+\section{Django REST Framework View Types}
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=luminapurple, fill=luminapurple!10, rounded corners=5pt, minimum width=4cm, minimum height=0.8cm, align=center, font=\small},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick, luminadark},
+]
+\node[box, fill=luminared!15] (apiview) {APIView\\(Lowest Level)};
+\node[box, fill=luminaorange!15, right=2.5cm of apiview] (generic) {Generic Views\\(Medium Level)};
+\node[box, fill=luminagreen!15, right=2.5cm of generic] (viewset) {ViewSets\\(Highest Level)};
+
+\draw[arrow] (apiview) -- node[above, font=\scriptsize] {inherit} (generic);
+\draw[arrow] (generic) -- node[above, font=\scriptsize] {inherit} (viewset);
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{View Class} & \textbf{HTTP Methods} & \textbf{Kaam} \\
+\hline
+APIView & Manual define & Sab khud likhna padta hai \\
+ListCreateAPIView & GET, POST & List karo aur Create karo \\
+RetrieveUpdateDestroyAPIView & GET, PUT, PATCH, DELETE & Detail view (single object) \\
+CreateAPIView & POST & Sirf create \\
+\hline
+\end{tabularx}
+\caption{DRF View Types used in LUMINA}
+\end{table}
+
+\section{Complete API Endpoint Map}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabularx}{\textwidth}{|l|l|l|X|}
+\hline
+\textbf{Method} & \textbf{URL} & \textbf{Auth} & \textbf{Description} \\
+\hline
+POST & /api/token/ & No & JWT login (username+password) \\
+POST & /api/token/refresh/ & No & Refresh expired access token \\
+POST & /api/register/ & No & Direct registration \\
+POST & /api/register/send-otp/ & No & OTP send karo \\
+POST & /api/register/verify-otp/ & No & OTP verify karo + JWT issue \\
+POST & /api/logout/ & Yes & Token blacklist \\
+GET & /api/me/ & Yes & Current user profile \\
+PATCH & /api/me/ & Yes & Profile update \\
+GET & /api/products/ & No & All products list \\
+GET & /api/products/<id>/ & No & Single product detail \\
+GET & /api/cart/ & Yes & User ka cart \\
+POST & /api/cart/ & Yes & Cart create/update \\
+GET & /api/orders/ & Yes & User ke orders \\
+POST & /api/orders/ & Yes & Order create \\
+POST & /api/orders/checkout/ & No* & Quick checkout \\
+POST & /api/contact/ & No & Contact form submit \\
+\hline
+POST & /api/ai/chat/ & No & AI Assistant se chat \\
+POST & /api/ai/search/ & No & Semantic product search \\
+POST & /api/ai/rebuild-embeddings/ & No & Embeddings rebuild \\
+POST & /api/ai/clear-chat/ & No & Chat history clear \\
+\hline
+\end{tabularx}
+\caption{Complete API Endpoint Reference}
+\end{table}
+
+\section{OTP Registration Flow}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    step/.style={rectangle, draw=luminapurple, fill=luminapurple!10, rounded corners=5pt, minimum width=3cm, minimum height=0.8cm, align=center, font=\scriptsize\bfseries},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick, luminadark},
+]
+\node[step] (s1) {1. User fills form\\(username, email, password)};
+\node[step, below=0.8cm of s1] (s2) {2. POST /api/register/send-otp/};
+\node[step, below=0.8cm of s2] (s3) {3. Server creates user\\(is\_otp\_verified=False)};
+\node[step, below=0.8cm of s3] (s4) {4. 6-digit OTP generated\\(random.randint)};
+\node[step, below=0.8cm of s4] (s5) {5. OTP shown to user\\(demo mode)};
+\node[step, below=0.8cm of s5] (s6) {6. User enters OTP};
+\node[step, below=0.8cm of s6] (s7) {7. POST /api/register/verify-otp/};
+\node[step, below=0.8cm of s7] (s8) {8. is\_otp\_verified=True\\JWT tokens issued};
+
+\draw[arrow] (s1) -- (s2);
+\draw[arrow] (s2) -- (s3);
+\draw[arrow] (s3) -- (s4);
+\draw[arrow] (s4) -- (s5);
+\draw[arrow] (s5) -- (s6);
+\draw[arrow] (s6) -- (s7);
+\draw[arrow] (s7) -- (s8);
+\end{tikzpicture}
+\end{center}
+
+\begin{warningbox}[OTP Backdoor]
+Code mein ek development backdoor hai: OTP \texttt{123456} always accept hota hai (\texttt{otp\_code == '123456'}). Production mein ye HATANA zaroori hai! Aur actual OTP send karne ke liye SMS/Email integration chahiye (Twilio, SendGrid, etc.).
+\end{warningbox}
+
+\section{OrderCheckoutView -- Fail-Safe Design}
+
+\begin{codebox}[OrderCheckoutView Analysis]
+\begin{lstlisting}[style=pythonstyle]
+class OrderCheckoutView(APIView):
+    permission_classes = (permissions.AllowAny,)
+
+    def post(self, request):
+        # Fail-safe: Agar user logged in nahi hai toh
+        # 'demo' user use karo, woh bhi nahi toh first user
+        user = request.user if (request.user and 
+            request.user.is_authenticated) else \
+            User.objects.filter(username='demo').first()
+        if not user:
+            user = User.objects.first()
+        
+        # Robust price parsing with fallback
+        raw_total = request.data.get('total_price', 0.0)
+        try:
+            total_price = float(raw_total)
+        except (ValueError, TypeError):
+            total_price = 0.0
+        
+        # ... order creation logic ...
+\end{lstlisting}
+\end{codebox}
+
+\begin{importantbox}[Fail-Safe Pattern]
+Is view mein ``100\% Fail-Safe'' approach hai:
+\begin{itemize}
+    \item User nahi mila? Demo user use karo
+    \item Demo user nahi mila? First user use karo
+    \item Price parse nahi ho rahi? 0.0 use karo
+    \item Product nahi mila? First product use karo
+    \item Ye approach demo/portfolio projects ke liye theek hai but production mein proper error handling aur authentication mandatory hai
+\end{itemize}
+\end{importantbox}
+
+\section{Custom Permissions}
+
+\begin{codebox}[permissions.py]
+\begin{lstlisting}[style=pythonstyle]
+class IsAdminUser(BasePermission):
+    """Allows access to Admin users only"""
+    def has_permission(self, request, view):
+        return (request.user and 
+                request.user.is_authenticated and 
+                request.user.role == "admin")
+
+class IsCustomerUser(BasePermission):
+    """Allows access only to customer users."""
+    def has_permission(self, request, view):
+        return (request.user and 
+                request.user.is_authenticated and 
+                request.user.role == 'customer')
+\end{lstlisting}
+\end{codebox}
+
+\begin{tipbox}[Permission Flow]
+DRF mein permission check ka flow:
+\begin{enumerate}
+    \item Request aati hai $\rightarrow$ Authentication check (JWT valid hai?)
+    \item Authentication pass $\rightarrow$ Permission check (\texttt{has\_permission})
+    \item Object-level access $\rightarrow$ \texttt{has\_object\_permission} (optional)
+    \item Sab pass $\rightarrow$ View execute hota hai
+\end{enumerate}
+LUMINA mein product list view AllowAny hai (sab dekh sakte hain) but product create/update/delete sirf Admin kar sakta hai.
+\end{tipbox}
+
+\section{Interview Questions -- Views}
+
+\begin{interviewbox}[Interview Questions: Views \& APIs]
+\begin{enumerate}
+    \item \textbf{Q: \texttt{APIView} aur \texttt{GenericAPIView} mein kya difference hai?}\\
+    \textbf{A:} \texttt{APIView} mein sab methods (get, post, put, delete) khud implement karne padte hain. \texttt{GenericAPIView} mein \texttt{queryset} aur \texttt{serializer\_class} attributes set karte hain aur mixins (\texttt{ListModelMixin}, \texttt{CreateModelMixin}) use karke functionality automatically milti hai.
+    
+    \item \textbf{Q: \texttt{get\_permissions()} method override kyun kiya gaya hai views mein?}\\
+    \textbf{A:} Kyunki same view mein different HTTP methods ke liye different permissions chahiye. GET request (product list dekhna) ke liye AllowAny hai, but POST/PUT/DELETE (product create/edit/delete) ke liye IsAdminUser chahiye. \texttt{get\_permissions()} method dynamically permission class set karta hai based on request method.
+    
+    \item \textbf{Q: JWT authentication mein access token expire ho jaye toh kya hota hai?}\\
+    \textbf{A:} Client ko 401 Unauthorized response milta hai. Client phir refresh token use karke \texttt{/api/token/refresh/} pe request bhejta hai naya access token lene ke liye. Agar refresh token bhi expire ho gaya toh user ko dobara login karna padega.
+    
+    \item \textbf{Q: \texttt{perform\_create(serializer)} method ka kya use hai?}\\
+    \textbf{A:} Generic views mein \texttt{perform\_create} hook hai jo serializer save hone se pehle extra data inject karne ke liye use hota hai. LUMINA mein \texttt{OrderList} view mein \texttt{serializer.save(user=self.request.user)} se currently logged-in user automatically order ke saath save hota hai.
+    
+    \item \textbf{Q: Token blacklisting kaise kaam karta hai logout mein?}\\
+    \textbf{A:} \texttt{LogoutView} mein refresh token ko \texttt{token.blacklist()} call karke blacklist mein daal dete hain. Django-simplejwt ek separate database table (\texttt{token\_blacklist\_outstandingtoken}) maintain karta hai. Blacklisted tokens se naye access tokens generate nahi ho sakte.
+    
+    \item \textbf{Q: CORS kya hai aur kyun zaroori hai?}\\
+    \textbf{A:} CORS (Cross-Origin Resource Sharing) browser security feature hai. Agar frontend \texttt{localhost:3000} pe hai aur backend \texttt{localhost:8000} pe, toh browser by default cross-origin requests block karega. \texttt{CORS\_ALLOW\_ALL\_ORIGINS=True} se saare origins se requests allow hoti hain. Production mein specific origins whitelist karni chahiye.
+\end{enumerate}
+\end{interviewbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 7: AI ENGINE
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{AI Engine -- Gen AI Shopping Assistant}
+
+\section{AI Architecture Overview}
+
+Ye LUMINA project ka sabse advanced aur unique feature hai. Teen major components hain:
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    component/.style={rectangle, draw=luminagreen, fill=luminagreen!10, rounded corners=8pt, minimum width=4cm, minimum height=1.5cm, align=center, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=3mm]}, ultra thick, luminadark},
+]
+\node[component] (agent) {LangGraph Agent\\(agent.py)};
+\node[component, right=2.5cm of agent] (tools) {MCP Tools\\(mcp\_tools.py)};
+\node[component, below=2cm of agent] (embed) {Embedding Engine\\(embeddings.py)};
+\node[component, below=2cm of tools] (groq) {Groq LLaMA 3.3 70B\\(Cloud LLM)};
+
+\draw[arrow, luminagreen] (agent) -- node[above, font=\scriptsize] {Tool Calls} (tools);
+\draw[arrow, luminablue] (agent) -- node[left, font=\scriptsize] {Vector Search} (embed);
+\draw[arrow, luminapurple] (agent) -- node[right, font=\scriptsize, pos=0.3] {LLM API} (groq);
+\draw[arrow, luminaorange] (tools) -- node[right, font=\scriptsize] {Django ORM} (groq);
+
+\node[rectangle, draw=luminadark, dashed, fit=(agent)(tools)(embed)(groq), inner sep=15pt, rounded corners=10pt, label={[font=\bfseries\color{luminapurple}]above:AI Engine Module}] {};
+\end{tikzpicture}
+\end{center}
+
+\section{Vector Embeddings -- embeddings.py}
+
+\subsection{Embedding Kya Hota Hai?}
+
+\begin{importantbox}[Vector Embedding Concept]
+Ek \textbf{embedding} kisi text ko ek \textbf{high-dimensional number vector} mein convert karta hai. Similar meaning wale texts ke vectors close hote hain ``vector space'' mein.
+
+Example:
+\begin{itemize}
+    \item ``wireless headphones'' $\rightarrow$ [0.23, -0.15, 0.89, ..., 0.42] (384 dimensions)
+    \item ``bluetooth earbuds'' $\rightarrow$ [0.21, -0.18, 0.91, ..., 0.38] (bahut similar vector!)
+    \item ``cooking recipes'' $\rightarrow$ [-0.45, 0.67, -0.12, ..., -0.33] (bahut different vector)
+\end{itemize}
+
+\textbf{Cosine Similarity} do vectors ke beech angle measure karta hai. 1.0 = identical, 0.0 = unrelated.
+\end{importantbox}
+
+\subsection{Cosine Similarity Formula}
+
+$$\text{cosine\_similarity}(\vec{A}, \vec{B}) = \frac{\vec{A} \cdot \vec{B}}{||\vec{A}|| \times ||\vec{B}||} = \frac{\sum_{i=1}^{n} A_i B_i}{\sqrt{\sum_{i=1}^{n} A_i^2} \times \sqrt{\sum_{i=1}^{n} B_i^2}}$$
+
+\begin{codebox}[Cosine Similarity Implementation]
+\begin{lstlisting}[style=pythonstyle]
+def cosine_similarity(vec_a: list, vec_b: list) -> float:
+    a = np.array(vec_a)
+    b = np.array(vec_b)
+    dot_product = np.dot(a, b)     # A.B
+    norm_a = np.linalg.norm(a)     # ||A||
+    norm_b = np.linalg.norm(b)     # ||B||
+    if norm_a == 0 or norm_b == 0:
+        return 0.0                  # Zero vector check
+    return float(dot_product / (norm_a * norm_b))
+\end{lstlisting}
+\end{codebox}
+
+\subsection{Semantic Search Flow}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    step/.style={rectangle, draw=luminagreen, fill=luminagreen!10, rounded corners=5pt, minimum width=4.5cm, minimum height=0.8cm, align=center, font=\scriptsize\bfseries},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick, luminadark},
+]
+\node[step] (s1) {1. User query: ``best laptop''};
+\node[step, below=0.7cm of s1] (s2) {2. Query $\rightarrow$ Embedding vector\\(SentenceTransformer encode)};
+\node[step, below=0.7cm of s2] (s3) {3. Load all product embeddings\\from JSON file};
+\node[step, below=0.7cm of s3] (s4) {4. Calculate cosine similarity\\query vs each product};
+\node[step, below=0.7cm of s4] (s5) {5. Optional: Price \& Category filter};
+\node[step, below=0.7cm of s5] (s6) {6. Sort by similarity score\\(descending)};
+\node[step, below=0.7cm of s6] (s7) {7. Return top-K results};
+
+\draw[arrow] (s1) -- (s2);
+\draw[arrow] (s2) -- (s3);
+\draw[arrow] (s3) -- (s4);
+\draw[arrow] (s4) -- (s5);
+\draw[arrow] (s5) -- (s6);
+\draw[arrow] (s6) -- (s7);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Embedding Build Process}
+
+\begin{codebox}[build\_all\_embeddings() Function]
+\begin{lstlisting}[style=pythonstyle]
+def build_all_embeddings():
+    """Build embeddings for ALL products in database."""
+    from core.models import Product
+    model = get_model()  # all-MiniLM-L6-v2
+    products = Product.objects.all()
+    
+    texts = [p.embedding_text for p in products]
+    
+    # Batch encode -- sabhi texts ek saath encode
+    vectors = model.encode(texts, 
+                          convert_to_numpy=True,
+                          show_progress_bar=True)
+    
+    embeddings_data = {}
+    for i, product in enumerate(products):
+        embeddings_data[str(product.id)] = {
+            'text': product.embedding_text,
+            'embedding': vectors[i].tolist(),
+            'metadata': {
+                'id': product.id,
+                'name': product.name,
+                'price': str(product.price),
+                'category': product.category,
+                # ... more fields
+            }
+        }
+    
+    # JSON file mein save karo
+    with open(EMBEDDINGS_FILE, 'w') as f:
+        json.dump(embeddings_data, f, indent=2)
+\end{lstlisting}
+\end{codebox}
+
+\begin{tipbox}[Performance Optimization]
+\begin{itemize}
+    \item \textbf{Batch encoding} -- Ek-ek product encode karne ki jagah saare texts ek saath encode hote hain. GPU/CPU parallelism se bahut fast hai
+    \item \textbf{Lazy loading} -- \texttt{\_model = None} se model sirf tab load hota hai jab pehli baar zarurat ho. Har Django request pe model load nahi hota
+    \item \textbf{JSON file storage} -- Vector DB (Pinecone, ChromaDB) ki jagah simple JSON file mein embeddings store hain. Chhote datasets ke liye ye sufficient hai
+\end{itemize}
+\end{tipbox}
+
+\section{Django Signals -- Auto-Update Embeddings}
+
+\begin{codebox}[signals.py]
+\begin{lstlisting}[style=pythonstyle]
+@receiver(post_save, sender=Product)
+def update_product_embedding(sender, instance, **kwargs):
+    """Product save hone pe embedding update karo."""
+    try:
+        from ai_engine.embeddings import update_single_embedding
+        update_single_embedding(instance.id)
+    except Exception:
+        pass  # Embedding fail hone pe save crash na ho
+
+@receiver(post_delete, sender=Product)
+def remove_product_embedding(sender, instance, **kwargs):
+    """Product delete hone pe embedding hataao."""
+    try:
+        from ai_engine.embeddings import remove_embedding
+        remove_embedding(instance.id)
+    except Exception:
+        pass
+\end{lstlisting}
+\end{codebox}
+
+\begin{notebox}[Django Signals Explained]
+Signals Django ka \textbf{observer/pub-sub pattern} hai:
+\begin{itemize}
+    \item \texttt{post\_save} -- Model save hone ke BAAD fire hota hai
+    \item \texttt{post\_delete} -- Model delete hone ke BAAD fire hota hai
+    \item \texttt{@receiver} decorator signal se function connect karta hai
+    \item Is case mein: jab bhi koi Product create/update/delete ho, corresponding embedding automatically update hoti hai
+    \item \texttt{try/except} se ensure hota hai ki embedding fail hone pe product save operation crash na ho
+\end{itemize}
+\end{notebox}
+
+\section{LangGraph Agent -- agent.py}
+
+\subsection{LangGraph Kya Hai?}
+
+\begin{importantbox}[LangGraph Concept]
+LangGraph ek \textbf{stateful, multi-step AI agent framework} hai jo LangChain ke upar bana hai:
+\begin{itemize}
+    \item \textbf{StateGraph} -- Nodes aur edges ka graph jismein AI agent ``reason'' karta hai
+    \item \textbf{Nodes} -- Individual processing steps (LLM call, tool execution, result processing)
+    \item \textbf{Edges} -- Nodes ke beech flow (conditional ya direct)
+    \item \textbf{State} -- Data jo nodes ke beech flow karta hai (messages, user\_id, flags)
+\end{itemize}
+Simple chatbot sirf ek LLM call karta hai. LangGraph agent multiple steps le sakta hai -- search karo, result analyse karo, cart mein daalo, checkout karo -- sab ek conversation mein.
+\end{importantbox}
+
+\subsection{Agent State Definition}
+
+\begin{codebox}[AgentState TypedDict]
+\begin{lstlisting}[style=pythonstyle]
+class AgentState(TypedDict):
+    """State that flows through the LangGraph agent."""
+    messages: Annotated[list, add_messages]
+    user_id: int
+    products_found: list
+    cart_updated: bool
+    checkout_done: bool
+\end{lstlisting}
+\end{codebox}
+
+\subsection{Agent Graph Flow}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=2cm,
+    process/.style={rectangle, draw=luminagreen, fill=luminagreen!10, rounded corners=8pt, minimum width=3cm, minimum height=1.2cm, align=center, font=\small\bfseries},
+    decision/.style={diamond, draw=luminaorange, fill=luminaorange!10, minimum width=2cm, minimum height=1.5cm, align=center, font=\scriptsize\bfseries, aspect=2},
+    arrow/.style={-{Stealth[length=3mm]}, thick, luminadark},
+]
+\node[process, fill=luminablue!15] (start) {START};
+\node[process, right=2cm of start] (agent) {Agent Node\\(LLM Call)};
+\node[decision, right=2cm of agent] (decide) {Tool\\calls?};
+\node[process, below=1.5cm of decide] (tools) {Tools Node\\(Execute Tools)};
+\node[process, left=2cm of tools] (process) {Process Results\\(Update State)};
+\node[process, right=2cm of decide, fill=luminared!15] (end) {END\\(Return Response)};
+
+\draw[arrow] (start) -- (agent);
+\draw[arrow] (agent) -- (decide);
+\draw[arrow, luminagreen] (decide) -- node[right, font=\scriptsize] {Yes} (tools);
+\draw[arrow, luminared] (decide) -- node[above, font=\scriptsize] {No} (end);
+\draw[arrow] (tools) -- (process);
+\draw[arrow] (process) -- node[left, font=\scriptsize] {Loop back} (agent);
+\end{tikzpicture}
+\end{center}
+
+\begin{notebox}[Graph Flow Samjho]
+\begin{enumerate}
+    \item User message aati hai $\rightarrow$ \textbf{Agent Node} mein LLM call hota hai
+    \item LLM decide karta hai: ``Kya mujhe koi tool call karna chahiye?''
+    \item Agar haan: \textbf{Tools Node} mein tool execute hota hai (search, add\_to\_cart, etc.)
+    \item Tool result \textbf{Process Results} node mein jaata hai (state flags update)
+    \item Phir wapas \textbf{Agent Node} mein jaata hai -- LLM result dekh ke response generate karta hai ya aur tools call karta hai
+    \item Jab koi tool call nahi: \textbf{END} -- final response user ko milta hai
+\end{enumerate}
+\end{notebox}
+
+\section{MCP Tools -- mcp\_tools.py}
+
+\subsection{MCP (Model Context Protocol) Kya Hai?}
+
+\begin{importantbox}[MCP Tools Concept]
+MCP Tools woh \textbf{functions} hain jo AI agent ``call'' kar sakta hai real actions perform karne ke liye. Ye LLM ko sirf text generate karne se aage le jaate hain -- actual database operations, searches, calculations karwa sakte hain.
+
+LUMINA mein 6 tools hain:
+\begin{enumerate}
+    \item \textbf{search\_products} -- Semantic vector search
+    \item \textbf{get\_product\_details} -- Product info by ID
+    \item \textbf{add\_to\_cart} -- Cart mein product add
+    \item \textbf{view\_cart} -- Cart contents dekho
+    \item \textbf{remove\_from\_cart} -- Cart se item hataao
+    \item \textbf{checkout} -- Order place karo
+\end{enumerate}
+\end{importantbox}
+
+\begin{codebox}[search\_products Tool]
+\begin{lstlisting}[style=pythonstyle]
+@tool
+def search_products(query: str, 
+                   max_price: float = 0.0,
+                   category: str = "",
+                   top_k: int = 5) -> str:
+    """
+    Search for products using natural language 
+    semantic search. Use this when the user wants 
+    to find products matching a description.
+    """
+    from ai_engine.embeddings import semantic_search
+    
+    price_filter = max_price if max_price > 0 else None
+    cat_filter = category if category else None
+    results = semantic_search(query, top_k=top_k, 
+                             max_price=price_filter,
+                             category=cat_filter)
+    
+    return json.dumps({
+        "message": f"Found {len(results)} products.",
+        "products": results
+    })
+\end{lstlisting}
+\end{codebox}
+
+\begin{tipbox}[@tool Decorator]
+LangChain ka \texttt{@tool} decorator kya karta hai:
+\begin{itemize}
+    \item Function ko LLM-callable tool mein convert karta hai
+    \item \textbf{Docstring} LLM ko batata hai ``ye tool KAISE aur KAB use karna hai''
+    \item \textbf{Type hints} se LLM ko pata chalta hai parameters ka type kya hai
+    \item LLM khud decide karta hai kaunsa tool call karna hai user ke question ke based pe
+    \item Return type \texttt{str} (JSON string) hona chahiye kyunki LLM text process karta hai
+\end{itemize}
+\end{tipbox}
+
+\section{Conversation Memory}
+
+\begin{codebox}[In-Memory Conversation Store]
+\begin{lstlisting}[style=pythonstyle]
+# Global dictionary -- per-session memory
+_conversations = {}
+
+def chat(user_message, user_id=1, session_id="default"):
+    # Get or create conversation history
+    if session_id not in _conversations:
+        _conversations[session_id] = []
+    history = _conversations[session_id]
+    
+    # Build messages with history
+    messages = [SystemMessage(content=SYSTEM_PROMPT)]
+    messages.extend(history)  # Purani baatein
+    messages.append(HumanMessage(content=user_message))
+    
+    # ... agent execution ...
+    
+    # Save to history (last 20 messages only)
+    history.append(HumanMessage(content=user_message))
+    history.append(AIMessage(content=ai_response))
+    if len(history) > 20:
+        history = history[-20:]
+    _conversations[session_id] = history
+\end{lstlisting}
+\end{codebox}
+
+\begin{warningbox}[Memory Limitation]
+\texttt{\_conversations} ek Python dictionary hai memory mein. Iska matlab:
+\begin{itemize}
+    \item Server restart hone pe saari conversations khatam ho jayengi
+    \item Multiple worker processes mein share nahi hoga (Gunicorn workers)
+    \item Production ke liye Redis ya database-backed memory store chahiye
+    \item 20 message limit hai context window manage karne ke liye (LLM ki token limit hoti hai)
+\end{itemize}
+\end{warningbox}
+
+\section{Interview Questions -- AI Engine}
+
+\begin{interviewbox}[Interview Questions: AI Engine]
+\begin{enumerate}
+    \item \textbf{Q: Vector embedding aur keyword search mein kya difference hai?}\\
+    \textbf{A:} Keyword search exact word matching karta hai -- ``laptop'' search karne pe sirf ``laptop'' word wale results aayenge. Vector/semantic search meaning samajhta hai -- ``portable computer for coding'' search karne pe bhi laptop results aa sakte hain bina ``laptop'' word ke. Embeddings text ka semantic meaning capture karte hain high-dimensional space mein.
+    
+    \item \textbf{Q: \texttt{all-MiniLM-L6-v2} model kyun choose kiya gaya?}\\
+    \textbf{A:} Ye ek lightweight sentence-transformer model hai (80MB, 384-dim vectors). Fast hai, CPU pe bhi chalta hai, aur semantic similarity ke liye excellent performance deta hai. Bigger models jaise \texttt{all-mpnet-base-v2} better hain but slower. E-commerce product search ke liye MiniLM sufficient hai.
+    
+    \item \textbf{Q: LangGraph agent aur simple LLM chain mein kya difference hai?}\\
+    \textbf{A:} Simple chain: Input $\rightarrow$ LLM $\rightarrow$ Output (ek step). LangGraph agent: Input $\rightarrow$ LLM reason kare $\rightarrow$ Tool call kare $\rightarrow$ Result process kare $\rightarrow$ Phir se reason kare $\rightarrow$ ... $\rightarrow$ Final Output. Agent \textbf{multi-step reasoning} kar sakta hai aur \textbf{multiple tools} sequentially call kar sakta hai.
+    
+    \item \textbf{Q: MCP Tools mein \texttt{@tool} decorator ka internal kaam kya hai?}\\
+    \textbf{A:} \texttt{@tool} function ko \texttt{BaseTool} subclass mein wrap karta hai. Function ka name tool name banta hai, docstring tool description banta hai (LLM ko batata hai kab use karna hai), aur type hints se input schema generate hota hai. LLM ko JSON schema format mein ye info milti hai.
+    
+    \item \textbf{Q: Agar Groq API fail ho jaye toh kya hoga? Fallback kaise handle hua hai?}\\
+    \textbf{A:} \texttt{agent.py} mein multi-level fallback hai: pehle LangGraph agent try hota hai, fail hone pe direct \texttt{semantic\_search()} call hota hai bina tool binding ke, aur wo bhi fail ho jaye toh simple text response return hota hai. Ye ``graceful degradation'' pattern hai.
+    
+    \item \textbf{Q: Cosine similarity ki value range kya hoti hai aur 0.8 vs 0.3 ka kya matlab hai?}\\
+    \textbf{A:} Range [-1, 1] hai but normalized embeddings ke liye [0, 1]. 0.8+ matlab bahut similar meaning hai (almost same topic). 0.3-0.5 matlab loosely related. 0.0 matlab completely unrelated. Product search mein typically 0.5+ ko relevant maana jata hai.
+    
+    \item \textbf{Q: Django Signals ka alternative kya ho sakta hai embeddings update karne ke liye?}\\
+    \textbf{A:} Alternatives: (1) \texttt{save()} method override karke Product model mein embedding update karna, (2) Celery async task schedule karna save ke baad, (3) Manual management command (\texttt{python manage.py rebuild\_embeddings}), (4) Database triggers. Signals ka fayda hai decoupling -- Product model ko AI engine ke baare mein pata nahi hota.
+\end{enumerate}
+\end{interviewbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 8: MICROSERVICES
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Microservices Architecture}
+
+\section{Monolith vs Microservices}
+
+\begin{center}
+\begin{tikzpicture}[
+    mono/.style={rectangle, draw=luminared, fill=luminared!10, rounded corners=8pt, minimum width=5cm, minimum height=4cm, align=center},
+    micro/.style={rectangle, draw=luminagreen, fill=luminagreen!10, rounded corners=5pt, minimum width=2cm, minimum height=1cm, align=center, font=\scriptsize\bfseries},
+]
+% Monolith
+\node[mono, label={[font=\bfseries\color{luminared}]above:Monolith}] (mono) at (0,0) {
+    \begin{tabular}{c}
+    Auth + Products +\\
+    Orders + Payments +\\
+    Notifications\\
+    \textit{Sab ek jagah}
+    \end{tabular}
+};
+
+% Microservices
+\node[micro] (m1) at (8,2) {Auth};
+\node[micro] (m2) at (10,2) {Catalog};
+\node[micro] (m3) at (12,2) {Orders};
+\node[micro] (m4) at (8,0) {Payment};
+\node[micro] (m5) at (10,0) {Notify};
+\node[micro] (m6) at (12,0) {Gateway};
+
+\node[font=\bfseries\color{luminagreen}] at (10,3.5) {Microservices};
+
+\draw[thick, luminagreen] (m1) -- (m2);
+\draw[thick, luminagreen] (m2) -- (m3);
+\draw[thick, luminagreen] (m4) -- (m5);
+\draw[thick, luminagreen] (m5) -- (m6);
+\draw[thick, luminagreen, dashed] (m6) -- (m1);
+\draw[thick, luminagreen, dashed] (m6) -- (m2);
+\draw[thick, luminagreen, dashed] (m6) -- (m3);
+\end{tikzpicture}
+\end{center}
+
+\section{6 Microservices Detail}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|c|X|}
+\hline
+\textbf{Service} & \textbf{Port} & \textbf{Responsibilities} \\
+\hline
+API Gateway & 8085 & Reverse proxy, route mapping, CORS headers, Circuit breaker simulation \\
+\hline
+Auth Service & 8001 & User registration, login, JWT token issuance, user listing \\
+\hline
+Catalog Service & 8002 & Product listing, detail, inventory/stock checking \\
+\hline
+Order Service & 8003 & Order creation, GST calculation, order history \\
+\hline
+Payment Service & 8004 & Payment authorization, transaction logging, receipt generation \\
+\hline
+Notification Service & 8005 & Email dispatch simulation, order confirmation notifications \\
+\hline
+\end{tabularx}
+\caption{Microservices Port Mapping}
+\end{table}
+
+\subsection{API Gateway Deep Dive}
+
+\begin{codebox}[API Gateway -- Route Mapping]
+\begin{lstlisting}[style=pythonstyle]
+SERVICE_ROUTES = {
+    "/services/auth": "http://127.0.0.1:8001",
+    "/services/catalog": "http://127.0.0.1:8002",
+    "/services/order": "http://127.0.0.1:8003",
+    "/services/payment": "http://127.0.0.1:8004",
+    "/services/notification": "http://127.0.0.1:8005",
+}
+
+# Proxy logic:
+# /services/catalog/products -> http://127.0.0.1:8002/products
+# Gateway prefix strip karke downstream service ko forward
+\end{lstlisting}
+\end{codebox}
+
+\begin{importantbox}[Gateway Pattern]
+API Gateway ka concept:
+\begin{enumerate}
+    \item Client ko sirf \textbf{ek endpoint} pata hota hai (Gateway ka port)
+    \item Gateway internally \textbf{route} karta hai correct microservice ko
+    \item \textbf{Cross-cutting concerns} gateway handle karta hai: CORS, auth header propagation, error handling
+    \item \textbf{Circuit Breaker} -- Agar downstream service down hai toh 503 return karta hai
+    \item Real-world mein Nginx, Kong, AWS API Gateway use hote hain
+\end{enumerate}
+\end{importantbox}
+
+\subsection{Microservice Orchestrator}
+
+\begin{codebox}[run\_microservices.py]
+\begin{lstlisting}[style=pythonstyle]
+SERVICES = [
+    {"name": "API Gateway", "port": 8085, 
+     "cmd": [sys.executable, "services/api_gateway/main.py"]},
+    {"name": "Auth Microservice", "port": 8001, 
+     "cmd": [sys.executable, "services/auth_service/app.py"]},
+    # ... 4 more services
+]
+
+def main():
+    processes = []
+    for s in SERVICES:
+        p = subprocess.Popen(s['cmd'])  # Parallel launch
+        processes.append((s, p))
+    
+    time.sleep(2)  # Startup wait
+    
+    # Health check all services
+    for s in SERVICES:
+        ok, res = check_health(s)
+        # /health endpoint check
+\end{lstlisting}
+\end{codebox}
+
+\section{Docker Compose Configuration}
+
+\begin{codebox}[docker-compose.yml Structure]
+\begin{lstlisting}[style=pythonstyle, language={}]
+version: '3.8'
+services:
+  api_gateway:
+    build: { context: ., dockerfile: Dockerfile.gateway }
+    ports: ["8080:8080"]
+    depends_on:  # Gateway saare services ke baad start ho
+      - auth_service
+      - catalog_service
+      - order_service
+      - payment_service
+      - notification_service
+
+  auth_service:
+    ports: ["8001:8001"]
+  
+  # ... 4 more services
+\end{lstlisting}
+\end{codebox}
+
+\begin{tipbox}[Docker Concepts]
+\begin{itemize}
+    \item \textbf{depends\_on} -- Service start order define karta hai. Gateway ko pehle downstream services chahiye
+    \item \textbf{ports: ``8001:8001''} -- Host port : Container port mapping
+    \item Har service apna \textbf{isolated container} mein chalta hai
+    \item \texttt{docker-compose up --build} se saare containers build aur start hote hain
+\end{itemize}
+\end{tipbox}
+
+\section{Interview Questions -- Microservices}
+
+\begin{interviewbox}[Interview Questions: Microservices]
+\begin{enumerate}
+    \item \textbf{Q: Microservices ke advantages kya hain monolith ke comparison mein?}\\
+    \textbf{A:} (1) \textbf{Independent deployment} -- ek service update karne pe doosri affect nahi hoti. (2) \textbf{Technology diversity} -- har service alag language/framework mein ban sakti hai. (3) \textbf{Scalability} -- sirf busy service ko scale kar sakte hain. (4) \textbf{Fault isolation} -- ek service crash hone pe doosri chalti rehti hain. (5) \textbf{Team autonomy} -- alag teams independently kaam kar sakti hain.
+    
+    \item \textbf{Q: Microservices ke disadvantages kya hain?}\\
+    \textbf{A:} (1) \textbf{Network complexity} -- services ke beech HTTP calls latency add karte hain. (2) \textbf{Data consistency} -- distributed transactions mushkil hain. (3) \textbf{Debugging difficulty} -- logs multiple services mein scattered hain. (4) \textbf{Operational overhead} -- monitoring, deployment, service discovery sab manage karna padta hai. (5) \textbf{Over-engineering} -- chhote projects ke liye unnecessary complexity.
+    
+    \item \textbf{Q: API Gateway ka kya role hai microservices mein?}\\
+    \textbf{A:} Gateway single entry point hai. (1) Request routing -- URL prefix dekh ke correct service ko forward karta hai. (2) Cross-cutting concerns -- authentication, rate limiting, CORS sab ek jagah handle hote hain. (3) Protocol translation -- external REST ko internal gRPC mein convert kar sakta hai. (4) Load balancing -- multiple instances mein distribute kar sakta hai.
+    
+    \item \textbf{Q: Circuit Breaker pattern kya hai?}\\
+    \textbf{A:} Jab downstream service repeatedly fail ho rahi hai toh Circuit Breaker ``open'' ho jata hai aur requests forward karna band kar deta hai. Fixed time ke baad ``half-open'' state mein ek trial request bhejta hai. Agar success toh ``closed'' (normal) state mein aa jata hai. Ye cascading failures prevent karta hai. LUMINA mein simplified version hai jo 503 return karta hai agar service unreachable ho.
+    
+    \item \textbf{Q: \texttt{docker-compose} mein \texttt{depends\_on} kya guarantee karta hai?}\\
+    \textbf{A:} \texttt{depends\_on} sirf container \textbf{start order} guarantee karta hai, application \textbf{ready} hona nahi. E.g., database container start ho gaya but database server abhi initialize ho raha hai. Ready check ke liye \texttt{healthcheck} configuration ya \texttt{wait-for-it.sh} script use karni chahiye.
+\end{enumerate}
+\end{interviewbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 9: FRONTEND
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Frontend -- Vanilla JS SPA}
+
+\section{Frontend Architecture}
+
+LUMINA ka frontend ek \textbf{Single Page Application (SPA)} hai bina kisi framework (React, Vue, Angular) ke. Pure vanilla JavaScript se bana hai.
+
+\begin{center}
+\begin{tikzpicture}[
+    file/.style={rectangle, draw=luminapurple, fill=luminapurple!10, rounded corners=5pt, minimum width=3cm, minimum height=1cm, align=center, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick, luminadark},
+]
+\node[file] (html) {index.html\\(930 lines)};
+\node[file, right=2cm of html] (css) {style.css\\(66KB)};
+\node[file, right=2cm of css] (js) {app.js\\(1501 lines)};
+
+\node[file, below=1.5cm of html] (django) {Django\\TemplateView};
+\node[file, below=1.5cm of js] (api) {REST API\\(/api/*)};
+
+\draw[arrow] (django) -- node[left, font=\scriptsize] {Serve} (html);
+\draw[arrow] (html) -- node[above, font=\scriptsize] {Link} (css);
+\draw[arrow] (html) -- node[above, font=\scriptsize] {Script} (js);
+\draw[arrow] (js) -- node[right, font=\scriptsize] {fetch()} (api);
+\end{tikzpicture}
+\end{center}
+
+\section{State Management Pattern}
+
+\begin{codebox}[Global State Object]
+\begin{lstlisting}[style=jsstyle]
+const state = {
+    products: [],           // All products from API
+    cart: [],               // Shopping cart items
+    favorites: new Set(),   // Wishlist (localStorage)
+    cartOpen: false,        // Cart drawer state
+    aiChatOpen: false,      // AI chat drawer state
+    currentFilter: 'all',   // Category filter
+    showingFavsOnly: false, // Favorites filter active
+    selectedColor: null,    // Color filter
+    currentTheme: 'light',  // Theme: light/dark/cyberpunk
+    promoDiscount: 0,       // Applied promo discount %
+    appliedPromoCode: null, // LUMINA10, VIP20
+    aiSessionId: 'lumina_session_xxx',
+    
+    // Auth State
+    accessToken: localStorage.getItem('lumina_access'),
+    refreshToken: localStorage.getItem('lumina_refresh'),
+    user: JSON.parse(localStorage.getItem('lumina_user')),
+    
+    // Hero Carousel
+    heroIndex: 0,
+    heroItems: [ /* 3 hero items */ ],
+};
+\end{lstlisting}
+\end{codebox}
+
+\begin{importantbox}[Centralized State Pattern]
+React ka Redux ya Vue ka Vuex jaise state management tools ke bina bhi centralized state manage ho sakta hai:
+\begin{itemize}
+    \item \textbf{Single source of truth} -- ek \texttt{state} object mein saara application state
+    \item \textbf{localStorage persistence} -- auth tokens, favorites, theme preference persist hote hain
+    \item Functions state change karke UI update karte hain (manual re-render)
+    \item Ye pattern chhote-medium SPAs ke liye theek hai, large apps ke liye framework better hai
+\end{itemize}
+\end{importantbox}
+
+\section{Theme System -- Triple Themes}
+
+\begin{codebox}[Theme Switcher]
+\begin{lstlisting}[style=jsstyle]
+function setTheme(theme) {
+    state.currentTheme = theme;
+    // HTML attribute change -> CSS variables activate
+    document.documentElement.setAttribute(
+        'data-theme', theme);
+    localStorage.setItem('lumina_theme', theme);
+    
+    // Active button highlight
+    document.querySelectorAll('.theme-btn')
+        .forEach(btn => btn.classList.remove('active'));
+    const id = { 
+        light: 'btnThemeLight', 
+        dark: 'btnThemeDark', 
+        cyberpunk: 'btnThemeCyber' 
+    }[theme];
+    document.getElementById(id).classList.add('active');
+}
+\end{lstlisting}
+\end{codebox}
+
+\begin{tipbox}[CSS Variables based theming]
+CSS mein theme implementation:
+\begin{lstlisting}[style=htmlstyle, language={}]
+/* CSS mein */
+[data-theme="light"] {
+    --bg-primary: #FFFFFF;
+    --text-primary: #1E1B2E;
+    --accent: #7C3AED;
+}
+[data-theme="dark"] {
+    --bg-primary: #1E1B2E;
+    --text-primary: #FFFFFF;
+    --accent: #A78BFA;
+}
+[data-theme="cyberpunk"] {
+    --bg-primary: #0D0D1A;
+    --text-primary: #00FF88;
+    --accent: #FF00FF;
+}
+\end{lstlisting}
+JavaScript sirf \texttt{data-theme} attribute change karta hai, baaki CSS handle karta hai. Ye approach bahut clean hai!
+\end{tipbox}
+
+\section{API Communication Layer}
+
+\begin{codebox}[API Helper Functions]
+\begin{lstlisting}[style=jsstyle]
+async function apiGet(url) {
+    const headers = getAuthHeaders();
+    const res = await fetch(url, { headers });
+    
+    if (res.status === 401) {
+        // Token expired -> Try refresh
+        const refreshed = await tryRefreshToken();
+        if (refreshed) return apiGet(url); // Retry
+        return null;  // Login required
+    }
+    return await res.json();
+}
+
+async function apiPost(url, data, requireAuth = false) {
+    const headers = getAuthHeaders();
+    headers['X-CSRFToken'] = getCookie('csrftoken');
+    
+    const res = await fetch(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(data),
+    });
+    
+    if (res.status === 401 && requireAuth) {
+        const refreshed = await tryRefreshToken();
+        if (refreshed) return apiPost(url, data, true);
+        showAuthModal('login');
+        throw new Error('Please login first');
+    }
+    return await res.json();
+}
+\end{lstlisting}
+\end{codebox}
+
+\begin{notebox}[Automatic Token Refresh]
+API layer mein \textbf{transparent token refresh} implement hai:
+\begin{enumerate}
+    \item API call karti hai, 401 aata hai (token expired)
+    \item Automatically refresh token se naya access token leti hai
+    \item Original request retry karti hai naye token ke saath
+    \item User ko pata hi nahi chalta ki token refresh hua!
+    \item Agar refresh bhi fail ho jaye toh login modal show hota hai
+\end{enumerate}
+\end{notebox}
+
+\section{Key Frontend Features}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Hero Carousel} -- 3 items ke beech rotate hota hai, smooth image transitions
+    \item \textbf{Product Grid} -- Dynamic rendering with category filters, color filters, search
+    \item \textbf{Product Detail Page (PDP)} -- Hash-based routing (\texttt{\#product-<id>}), tabs (specs, reviews, shipping)
+    \item \textbf{Cart Drawer} -- Side drawer with quantity controls, promo codes (LUMINA10: 10\%, VIP20: 20\%)
+    \item \textbf{AI Chat Drawer} -- Sliding panel with chat interface, quick prompt chips
+    \item \textbf{Auth Modals} -- Login, Register, OTP verification modals
+    \item \textbf{Profile Modal} -- User stats, order history, VIP status
+    \item \textbf{Contact Modal} -- Support form
+    \item \textbf{Toast Notifications} -- Auto-dismissing notification messages
+    \item \textbf{Favorites/Wishlist} -- LocalStorage-persisted heart system
+\end{enumerate}
+
+\section{Interview Questions -- Frontend}
+
+\begin{interviewbox}[Interview Questions: Frontend]
+\begin{enumerate}
+    \item \textbf{Q: SPA (Single Page Application) kya hai aur traditional MPA se kaise different hai?}\\
+    \textbf{A:} SPA mein ek hi HTML page load hoti hai aur baaki content JavaScript dynamically render karta hai bina page reload ke. MPA (Multi-Page Application) mein har page ke liye server se naya HTML aata hai. LUMINA mein ek \texttt{index.html} hai aur product detail, cart, profile sab JavaScript se render hote hain.
+    
+    \item \textbf{Q: \texttt{localStorage} aur \texttt{sessionStorage} mein kya difference hai?}\\
+    \textbf{A:} \texttt{localStorage} data browser close karne ke baad bhi persist rehta hai (permanent until manually cleared). \texttt{sessionStorage} tab close karne pe clear ho jata hai. LUMINA mein auth tokens aur favorites \texttt{localStorage} mein hain taaki user browser band karke dubara khole toh bhi logged in rahe.
+    
+    \item \textbf{Q: CSS Custom Properties (Variables) kaise kaam karti hain theming mein?}\\
+    \textbf{A:} CSS variables \texttt{--variable-name} se define hoti hain aur \texttt{var(--variable-name)} se use hoti hain. \texttt{data-theme} attribute change karne pe corresponding CSS rule block activate hota hai jismein variables ki values change ho jaati hain. Saare components jo \texttt{var()} use karte hain automatically update ho jaate hain. Zero JavaScript needed for actual color changes!
+    
+    \item \textbf{Q: \texttt{fetch()} API mein error handling kaise karte hain?}\\
+    \textbf{A:} \texttt{fetch()} sirf network errors pe reject hota hai, HTTP errors (404, 500) pe nahi. Isliye \texttt{res.ok} check karna zaroori hai. LUMINA mein \texttt{res.status === 401} explicitly check hota hai token refresh ke liye. \texttt{try/catch} network errors ke liye hai aur \texttt{res.ok} HTTP errors ke liye.
+    
+    \item \textbf{Q: Hash-based routing kya hai aur kaise implement hoti hai?}\\
+    \textbf{A:} URL mein \texttt{\#} ke baad ka part (hash fragment) server ko nahi jaata. JavaScript \texttt{window.location.hash} se access kar sakta hai. \texttt{hashchange} event listen karke corresponding content render hota hai. LUMINA mein \texttt{\#product-5} se product detail page open hota hai. Ye approach bina backend routing changes ke client-side navigation enable karta hai.
+\end{enumerate}
+\end{interviewbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 10: URL ROUTING
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{URL Routing -- Request Routing System}
+
+\section{Django URL Configuration}
+
+\begin{codebox}[Root urls.py (ecommerce/urls.py)]
+\begin{lstlisting}[style=pythonstyle]
+urlpatterns = [
+    # Frontend - root pe SPA serve hota hai
+    path('', TemplateView.as_view(
+        template_name='index.html'), name='home'),
+    
+    # Admin Panel
+    path('admin/', admin.site.urls),
+    
+    # Core API (products, cart, orders, users)
+    path('api/', include('core.urls')),
+    
+    # AI Engine API
+    path('api/ai/', include('ai_engine.urls')),
+    
+    # JWT Authentication Endpoints
+    path('api/token/', TokenObtainPairView.as_view()),
+    path('api/token/refresh/', TokenRefreshView.as_view()),
+    path('api/token/verify/', TokenVerifyView.as_view()),
+    
+    # API Documentation
+    path('swagger/', schema_view.with_ui('swagger')),
+    path('redoc/', schema_view.with_ui('redoc')),
+] + static(settings.MEDIA_URL, 
+           document_root=settings.MEDIA_ROOT)
+\end{lstlisting}
+\end{codebox}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1cm,
+    route/.style={rectangle, draw=luminapurple, fill=luminapurple!5, rounded corners=3pt, minimum width=4cm, minimum height=0.6cm, align=center, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2mm]}, thick, luminadark},
+]
+\node[route, fill=luminablue!15, font=\small\bfseries] (root) {/ (Root URL)};
+
+\node[route, below left=1cm and 1cm of root] (frontend) {/ $\rightarrow$ index.html};
+\node[route, below=1cm of root] (api) {/api/ $\rightarrow$ core.urls};
+\node[route, below right=1cm and 1cm of root] (ai) {/api/ai/ $\rightarrow$ ai\_engine.urls};
+
+\node[route, below=0.8cm of api] (products) {/api/products/};
+\node[route, below=0.5cm of products] (cart) {/api/cart/};
+\node[route, below=0.5cm of cart] (orders) {/api/orders/};
+
+\node[route, below=0.8cm of ai] (chat) {/api/ai/chat/};
+\node[route, below=0.5cm of chat] (search) {/api/ai/search/};
+
+\draw[arrow] (root) -- (frontend);
+\draw[arrow] (root) -- (api);
+\draw[arrow] (root) -- (ai);
+\draw[arrow] (api) -- (products);
+\draw[arrow] (products) -- (cart);
+\draw[arrow] (cart) -- (orders);
+\draw[arrow] (ai) -- (chat);
+\draw[arrow] (chat) -- (search);
+\end{tikzpicture}
+\end{center}
+
+\section{Interview Questions -- URL Routing}
+
+\begin{interviewbox}[Interview Questions: URL Routing]
+\begin{enumerate}
+    \item \textbf{Q: \texttt{path()} aur \texttt{re\_path()} mein kya difference hai?}\\
+    \textbf{A:} \texttt{path()} simple URL patterns ke liye hai with built-in converters (\texttt{<int:pk>}, \texttt{<str:slug>}, \texttt{<uuid:id>}). \texttt{re\_path()} regex-based URL matching ke liye hai complex patterns ke liye. LUMINA mein \texttt{path()} hi sufficient hai.
+    
+    \item \textbf{Q: \texttt{include()} function ka kya fayda hai?}\\
+    \textbf{A:} \texttt{include()} modular URL routing enable karta hai. Har app ki apni \texttt{urls.py} hoti hai. Root \texttt{urls.py} sirf prefix define karta hai (\texttt{api/}) aur rest app ki urls handle karti hai. Ye separation of concerns hai aur apps reusable banti hain.
+    
+    \item \textbf{Q: \texttt{name='product-list'} parameter ka kya use hai?}\\
+    \textbf{A:} URL name se \texttt{reverse('product-list')} ya template mein \texttt{\{\% url 'product-list' \%\}} se URL generate kar sakte hain. Agar URL path change ho toh code mein kahi aur change nahi karna padta. DRF mein hyperlinked serializers bhi URL names use karte hain.
+\end{enumerate}
+\end{interviewbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 11: DEPLOYMENT
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Deployment -- Production Setup}
+
+\section{Deployment Architecture}
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=luminapurple, fill=luminapurple!10, rounded corners=5pt, minimum width=3cm, minimum height=1cm, align=center, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick, luminadark},
+]
+\node[box] (client) {Browser Client};
+\node[box, below=1.5cm of client] (render) {Render.com\\(PaaS)};
+\node[box, below left=1.5cm and 1cm of render] (gunicorn) {Gunicorn\\(WSGI Server)};
+\node[box, below right=1.5cm and 1cm of render] (whitenoise) {WhiteNoise\\(Static Files)};
+\node[box, below=1.5cm of gunicorn] (django) {Django App};
+\node[box, below=1.5cm of django] (db) {PostgreSQL\\(Production DB)};
+
+\draw[arrow] (client) -- (render);
+\draw[arrow] (render) -- (gunicorn);
+\draw[arrow] (render) -- (whitenoise);
+\draw[arrow] (gunicorn) -- (django);
+\draw[arrow] (django) -- (db);
+\end{tikzpicture}
+\end{center}
+
+\begin{codebox}[Procfile]
+\begin{lstlisting}[style=pythonstyle, language={}]
+web: gunicorn ecommerce.wsgi --log-file -
+\end{lstlisting}
+\end{codebox}
+
+\begin{codebox}[build.sh -- Render Deploy Script]
+\begin{lstlisting}[style=pythonstyle, language=bash]
+#!/usr/bin/env bash
+set -o errexit
+
+pip install -r requirements.txt
+python manage.py collectstatic --no-input
+python manage.py migrate
+\end{lstlisting}
+\end{codebox}
+
+\section{Interview Questions -- Deployment}
+
+\begin{interviewbox}[Interview Questions: Deployment]
+\begin{enumerate}
+    \item \textbf{Q: Development server (\texttt{runserver}) aur Gunicorn mein kya difference hai?}\\
+    \textbf{A:} \texttt{runserver} single-threaded hai, auto-reload karta hai, debugging ke liye hai -- production ke liye \textbf{KABHI} use nahi karna. Gunicorn multi-worker process model hai jo concurrent requests handle karta hai, pre-fork model use karta hai, aur production-grade performance deta hai.
+    
+    \item \textbf{Q: \texttt{collectstatic} command kya karta hai?}\\
+    \textbf{A:} Django development mein static files har app ke folder se serve hoti hain. Production mein \texttt{collectstatic} saari static files ko ek jagah (\texttt{STATIC\_ROOT}) copy karta hai jahan se WhiteNoise ya Nginx efficiently serve kar sake. Ye command build process mein run hoti hai.
+    
+    \item \textbf{Q: SQLite se PostgreSQL mein migrate kyun karna chahiye production ke liye?}\\
+    \textbf{A:} SQLite single-file database hai, concurrent writes handle nahi kar sakta (file locking), scalable nahi hai. PostgreSQL proper client-server architecture hai with connection pooling, concurrent access, full ACID compliance, aur advanced features (full-text search, JSON fields, etc.).
+\end{enumerate}
+\end{interviewbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 12: ADVANCED INTERVIEW QUESTIONS
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Advanced Interview Questions}
+
+\section{Django \& DRF Deep Dive}
+
+\begin{interviewbox}[Advanced Django Questions]
+\begin{enumerate}
+    \item \textbf{Q: Django ORM mein N+1 query problem kya hai? LUMINA mein kahan ho sakta hai?}\\
+    \textbf{A:} N+1 problem tab hota hai jab related objects access karne pe har object ke liye ek extra query fire hoti hai. LUMINA mein \texttt{UserSerializer.get\_total\_spent()} mein har user ke liye separate \texttt{Order.objects.filter()} query chalti hai. Fix: \texttt{select\_related()} (ForeignKey) ya \texttt{prefetch\_related()} (ManyToMany) use karna chahiye queryset mein. Ya \texttt{annotate()} se database-level aggregation karna.
+
+    \item \textbf{Q: Django mein signals vs model \texttt{save()} override -- kaunsa better hai?}\\
+    \textbf{A:} Signals ke advantages: (1) Decoupling -- sender ko receiver ke baare mein nahi pata (2) Multiple receivers ek signal pe (3) Third-party models ke liye useful. Override \texttt{save()} ke advantages: (1) Explicit, easy to debug (2) Guaranteed execution order (3) Same transaction mein. Best practice: Core business logic \texttt{save()} mein, side-effects (notifications, caching, embeddings) signals mein.
+
+    \item \textbf{Q: LUMINA mein race condition kahan ho sakti hai stock management mein?}\\
+    \textbf{A:} \texttt{OrderCheckoutView} mein: do users simultaneously same product order karein toh dono check karenge \texttt{product.stock >= qty} (True), dono stock reduce karenge, aur stock negative ho sakta hai. Fix: \texttt{F() expressions} use karo: \texttt{Product.objects.filter(id=pid, stock\_\_gte=qty).update(stock=F('stock')-qty)} -- ye atomic database-level operation hai.
+
+    \item \textbf{Q: DRF mein throttling kaise implement karenge high-traffic API ke liye?}\\
+    \textbf{A:} \texttt{REST\_FRAMEWORK} settings mein \texttt{DEFAULT\_THROTTLE\_CLASSES} add karo: \texttt{AnonRateThrottle} (unauthenticated users ke liye, e.g., \texttt{100/day}), \texttt{UserRateThrottle} (authenticated users ke liye, e.g., \texttt{1000/day}). Custom throttles bhi ban sakti hain specific endpoints ke liye.
+
+    \item \textbf{Q: Django mein database transactions kaise manage karte hain?}\\
+    \textbf{A:} \texttt{from django.db import transaction} use karo. \texttt{@transaction.atomic} decorator ya \texttt{with transaction.atomic():} context manager se ek block mein saari database operations ek transaction mein run hoti hain. Koi bhi error aaye toh sab rollback ho jayega. LUMINA ke checkout mein order create + stock reduce + cart clear -- ye sab ek transaction mein hona chahiye.
+
+    \item \textbf{Q: LUMINA mein pagination implement kaise karenge?}\\
+    \textbf{A:} \texttt{REST\_FRAMEWORK} settings mein \texttt{DEFAULT\_PAGINATION\_CLASS = 'rest\_framework.pagination.PageNumberPagination'} aur \texttt{PAGE\_SIZE = 20} set karo. Response mein \texttt{count}, \texttt{next}, \texttt{previous}, \texttt{results} keys aayengi. Frontend mein infinite scroll ya page numbers implement karo.
+
+    \item \textbf{Q: Django mein caching kaise implement karenge?}\\
+    \textbf{A:} (1) View-level: \texttt{@cache\_page(60*15)} -- 15 minute cache. (2) Template fragment: \texttt{\{\% cache 300 product\_list \%\}}. (3) Low-level: \texttt{cache.set('key', value, timeout)}. Backend options: Memcached, Redis. Product list jaise frequently accessed aur rarely changed data ke liye caching best hai.
+
+    \item \textbf{Q: LUMINA mein search optimize kaise karenge database level pe?}\\
+    \textbf{A:} (1) Database indexes add karo frequently queried fields pe (\texttt{db\_index=True}). (2) PostgreSQL Full-Text Search use karo (\texttt{SearchVector}, \texttt{SearchQuery}). (3) \texttt{Q} objects se complex queries build karo. (4) \texttt{only()}/\texttt{defer())} se unnecessary fields skip karo. (5) Semantic search ke liye current embedding approach already efficient hai.
+\end{enumerate}
+\end{interviewbox}
+
+\section{AI \& Machine Learning Questions}
+
+\begin{interviewbox}[Advanced AI Questions]
+\begin{enumerate}
+    \item \textbf{Q: LangGraph mein ``state'' ka concept explain karo.}\\
+    \textbf{A:} LangGraph mein state ek typed dictionary hai jo saare nodes ke beech flow karta hai. Har node state read kar sakta hai aur update kar sakta hai. \texttt{Annotated[list, add\_messages]} matlab messages list mein har node naye messages ``append'' karega (overwrite nahi karega). State graph ka core mechanism hai -- ek shared memory jahan nodes information exchange karte hain.
+
+    \item \textbf{Q: Sentence Transformers aur regular Transformers (BERT/GPT) mein kya difference hai?}\\
+    \textbf{A:} Regular BERT/GPT token-level embeddings dete hain (har word ka alag vector). Sentence Transformers \textbf{sentence-level} ek single fixed-size vector dete hain entire text ke liye. Ye Siamese/triplet network architecture use karte hain jismein similar sentences ke vectors close aate hain. Semantic similarity, clustering, search ke liye specifically trained hain.
+
+    \item \textbf{Q: JSON file mein embeddings store karna scalable hai kya? Alternative kya hai?}\\
+    \textbf{A:} JSON file approach 1000-5000 products tak theek hai. Usse zyada ke liye: (1) \textbf{Pinecone} -- managed vector database, serverless scaling. (2) \textbf{ChromaDB} -- open-source, Python-native. (3) \textbf{FAISS} -- Facebook ka library, billion-scale similarity search. (4) \textbf{pgvector} -- PostgreSQL extension, existing DB mein integrate. (5) \textbf{Weaviate/Milvus} -- full-featured vector databases.
+
+    \item \textbf{Q: Groq kya hai aur kyun use kiya gaya OpenAI ki jagah?}\\
+    \textbf{A:} Groq ek AI inference company hai jo custom \textbf{LPU (Language Processing Unit)} hardware banati hai. LLaMA 3.3 70B model pe \textbf{bahut fast inference} deta hai (100+ tokens/sec). Free tier available hai. OpenAI se difference: open-source models use karta hai, faster inference, competitive pricing. LUMINA mein LLaMA 3.3 70B choose kiya kyunki ye powerful aur free hai.
+
+    \item \textbf{Q: ReAct (Reason + Act) pattern kya hai AI agents mein?}\\
+    \textbf{A:} ReAct mein agent alternate karta hai: \textbf{Reason} (think about what to do) $\rightarrow$ \textbf{Act} (call a tool) $\rightarrow$ \textbf{Observe} (see tool result) $\rightarrow$ \textbf{Reason} again. LUMINA ka LangGraph agent yahi pattern follow karta hai: user query pe reason karta hai $\rightarrow$ search tool call karta hai $\rightarrow$ results observe karta hai $\rightarrow$ user ko formatted response deta hai ya aur tools call karta hai.
+
+    \item \textbf{Q: Embedding model fine-tune kaise karenge LUMINA ke products ke liye?}\\
+    \textbf{A:} (1) Product pairs collect karo jo similar hain (positive pairs) aur jo nahi hain (negative pairs). (2) Contrastive learning ya triplet loss se model fine-tune karo. (3) Domain-specific vocabulary add karo (audio terminology, fashion terms). (4) Sentence-transformers library ka \texttt{SentenceTransformer.fit()} method use karo training data ke saath.
+\end{enumerate}
+\end{interviewbox}
+
+\section{System Design Questions}
+
+\begin{interviewbox}[System Design Questions]
+\begin{enumerate}
+    \item \textbf{Q: LUMINA ko 1 million users ke liye scale kaise karenge?}\\
+    \textbf{A:} (1) \textbf{Database}: PostgreSQL with read replicas, connection pooling (PgBouncer). (2) \textbf{Caching}: Redis for sessions, product cache, cart data. (3) \textbf{CDN}: CloudFront/Cloudflare for static assets. (4) \textbf{Load Balancer}: Multiple Gunicorn instances behind Nginx. (5) \textbf{Queue}: Celery + Redis for async tasks (email, embedding generation). (6) \textbf{Search}: Elasticsearch ya dedicated vector DB. (7) \textbf{Horizontal scaling}: Kubernetes with auto-scaling pods.
+
+    \item \textbf{Q: Payment integration real-world mein kaise karenge?}\\
+    \textbf{A:} (1) Payment gateway integrate karo (Razorpay, Stripe, PayU). (2) Server-side order create karo \texttt{status='Pending'}. (3) Payment gateway ka checkout session create karo. (4) User payment page pe redirect ho. (5) \textbf{Webhook} receive karo gateway se payment confirmation. (6) Webhook handler mein order status update karo. (7) \textbf{IMPORTANT}: Client-side payment confirmation pe rely KABHI mat karo -- always server-side webhook verify karo.
+
+    \item \textbf{Q: Real-time order tracking kaise implement karenge?}\\
+    \textbf{A:} (1) \textbf{WebSockets} (Django Channels) se real-time updates push karo. (2) Order status changes pe WebSocket message broadcast karo. (3) Alternative: Server-Sent Events (SSE) ya polling (10 sec interval). (4) Order status workflow: Pending $\rightarrow$ Confirmed $\rightarrow$ Shipped $\rightarrow$ Out for Delivery $\rightarrow$ Delivered. (5) Har status change pe notification trigger (email + push).
+
+    \item \textbf{Q: LUMINA mein search relevance improve kaise karenge?}\\
+    \textbf{A:} (1) \textbf{Hybrid search}: Vector similarity + keyword matching combine karo (weighted scoring). (2) \textbf{User behavior}: Click-through rate, purchase history se relevance boost. (3) \textbf{Personalization}: User ki past purchases aur browsing history se recommendations. (4) \textbf{Query expansion}: ``laptop'' search pe related terms bhi include karo (``notebook'', ``computer''). (5) \textbf{A/B testing}: Different ranking algorithms test karo.
+
+    \item \textbf{Q: Security vulnerabilities LUMINA mein kahan hain aur kaise fix karenge?}\\
+    \textbf{A:} (1) \textbf{OTP backdoor} (\texttt{123456}): Remove in production. (2) \textbf{AllowAny checkout}: Authentication required karo. (3) \textbf{ALLOWED\_HOSTS = ['*']}: Specific domains list karo. (4) \textbf{Secret key in code}: Environment variable use karo. (5) \textbf{No rate limiting}: Throttling add karo. (6) \textbf{No input sanitization}: XSS prevention ke liye sanitize karo. (7) \textbf{CORS\_ALLOW\_ALL}: Specific origins whitelist karo.
+\end{enumerate}
+\end{interviewbox}
+
+\section{Behavioral \& Conceptual Questions}
+
+\begin{interviewbox}[Behavioral \& Conceptual Questions]
+\begin{enumerate}
+    \item \textbf{Q: Is project mein sabse challenging part kya tha?}\\
+    \textbf{A:} LangGraph agent ko Django ORM ke saath integrate karna. LLM tools ko Django ke database operations se connect karna, tool responses ko properly parse karna, aur conversation memory manage karna -- ye sab complex tha. Fallback mechanism implement karna bhi challenging tha (agar LLM fail ho toh direct search pe fall back karna).
+
+    \item \textbf{Q: Agar ye project dubara start se banao toh kya differently karoge?}\\
+    \textbf{A:} (1) TypeScript use karunga frontend mein type safety ke liye. (2) Proper vector database (ChromaDB/Pinecone) use karunga JSON file ki jagah. (3) Celery se async task processing add karunga. (4) Comprehensive test suite likhunga (pytest + factory\_boy). (5) Environment-based settings (dev/staging/prod) properly separate karunga. (6) Real payment gateway integration karunga.
+
+    \item \textbf{Q: Is project ko production mein deploy karne se pehle kya checklist follow karoge?}\\
+    \textbf{A:} (1) \texttt{DEBUG=False} (2) Strong \texttt{SECRET\_KEY} from env (3) \texttt{ALLOWED\_HOSTS} specific domains (4) HTTPS enforce (5) CORS whitelist (6) Remove OTP backdoor (7) Add rate limiting (8) Database backup strategy (9) Error monitoring (Sentry) (10) Logging setup (11) \texttt{python manage.py check --deploy} run karo.
+\end{enumerate}
+\end{interviewbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 13: CODING PATTERNS & BEST PRACTICES
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Coding Patterns \& Best Practices}
+
+\section{Patterns Used in LUMINA}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Pattern} & \textbf{Where Used} & \textbf{Description} \\
+\hline
+MVC/MVT & Django overall & Model-View-Template architecture \\
+\hline
+Repository & ORM queries & \texttt{Product.objects.filter()} abstracts DB \\
+\hline
+Observer & Django Signals & Product save $\rightarrow$ Embedding update \\
+\hline
+Singleton (lazy) & Embedding model & \texttt{\_model = None}, load once \\
+\hline
+Proxy/Gateway & API Gateway & Route requests to services \\
+\hline
+Strategy & Permissions & Different permission per HTTP method \\
+\hline
+Builder & Agent Graph & \texttt{StateGraph().add\_node().compile()} \\
+\hline
+Chain of Responsibility & Middleware & Request flows through middleware chain \\
+\hline
+Facade & \texttt{apiGet/apiPost} & Simplified API layer for frontend \\
+\hline
+\end{tabularx}
+\caption{Design Patterns in LUMINA}
+\end{table}
+
+\section{Code Quality Observations}
+
+\begin{tipbox}[Good Practices in LUMINA]
+\begin{itemize}
+    \item \checkmark Comprehensive docstrings in AI engine files
+    \item \checkmark Environment variables for sensitive data (.env)
+    \item \checkmark Graceful error handling with fallbacks (AI agent)
+    \item \checkmark Separation of concerns (core vs ai\_engine)
+    \item \checkmark RESTful API design with proper HTTP methods
+    \item \checkmark JWT with token rotation and blacklisting
+    \item \checkmark Lazy loading for heavy ML models
+\end{itemize}
+\end{tipbox}
+
+\begin{warningbox}[Areas for Improvement]
+\begin{itemize}
+    \item $\times$ OTP backdoor (123456) -- security risk
+    \item $\times$ AllowAny on checkout -- should require auth
+    \item $\times$ No database indexes on frequently queried fields
+    \item $\times$ No pagination on product list
+    \item $\times$ No test coverage beyond basic test file
+    \item $\times$ In-memory conversation store -- not production-ready
+    \item $\times$ No input validation/sanitization on some endpoints
+    \item $\times$ Secret key partially hardcoded as fallback
+\end{itemize}
+\end{warningbox}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 14: COMPLETE API FLOW DIAGRAMS
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Complete API Flow Diagrams}
+
+\section{User Registration to Purchase -- Complete Flow}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.6cm,
+    step/.style={rectangle, draw=luminapurple, fill=luminapurple!5, rounded corners=3pt, minimum width=5cm, minimum height=0.6cm, align=center, font=\scriptsize},
+    highlight/.style={rectangle, draw=luminagreen, fill=luminagreen!10, rounded corners=3pt, minimum width=5cm, minimum height=0.6cm, align=center, font=\scriptsize\bfseries},
+    arrow/.style={-{Stealth[length=2mm]}, thick, luminadark},
+]
+\node[highlight] (r1) {1. User Register: POST /api/register/send-otp/};
+\node[step, below=0.5cm of r1] (r2) {2. Server: Create user, generate 6-digit OTP};
+\node[step, below=0.5cm of r2] (r3) {3. User enters OTP: POST /api/register/verify-otp/};
+\node[highlight, below=0.5cm of r3] (r4) {4. Server: Verify OTP, issue JWT tokens};
+\node[step, below=0.5cm of r4] (r5) {5. Frontend stores tokens in localStorage};
+\node[step, below=0.5cm of r5] (r6) {6. User browses: GET /api/products/};
+\node[step, below=0.5cm of r6] (r7) {7. User searches: POST /api/ai/search/};
+\node[step, below=0.5cm of r7] (r8) {8. User adds to cart: (Frontend state)};
+\node[highlight, below=0.5cm of r8] (r9) {9. Checkout: POST /api/orders/checkout/};
+\node[step, below=0.5cm of r9] (r10) {10. Server: Create Order, reduce stock, return receipt};
+\node[step, below=0.5cm of r10] (r11) {11. User views history: GET /api/orders/};
+
+\foreach \i/\j in {r1/r2, r2/r3, r3/r4, r4/r5, r5/r6, r6/r7, r7/r8, r8/r9, r9/r10, r10/r11}
+    \draw[arrow] (\i) -- (\j);
+\end{tikzpicture}
+\end{center}
+
+\section{AI Chat Flow -- End to End}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.6cm,
+    step/.style={rectangle, draw=luminagreen, fill=luminagreen!5, rounded corners=3pt, minimum width=6cm, minimum height=0.6cm, align=center, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2mm]}, thick, luminadark},
+]
+\node[step] (a1) {1. User types: ``Find me wireless headphones''};
+\node[step, below=0.5cm of a1] (a2) {2. Frontend: POST /api/ai/chat/ \{message, session\_id\}};
+\node[step, below=0.5cm of a2] (a3) {3. View: Extract user\_id, call chat() function};
+\node[step, below=0.5cm of a3] (a4) {4. Agent: Build LangGraph, load conversation history};
+\node[step, below=0.5cm of a4] (a5) {5. Agent Node: LLM decides to call search\_products tool};
+\node[step, below=0.5cm of a5] (a6) {6. Tools Node: Execute semantic\_search() via MCP tool};
+\node[step, below=0.5cm of a6] (a7) {7. Embeddings: Load JSON, compute cosine similarity};
+\node[step, below=0.5cm of a7] (a8) {8. Process Results: Update products\_found in state};
+\node[step, below=0.5cm of a8] (a9) {9. Agent Node (2nd): LLM formats results as response};
+\node[step, below=0.5cm of a9] (a10) {10. Return: \{response, products, cart\_updated\}};
+\node[step, below=0.5cm of a10] (a11) {11. Frontend: Render AI message + product cards};
+
+\foreach \i/\j in {a1/a2, a2/a3, a3/a4, a4/a5, a5/a6, a6/a7, a7/a8, a8/a9, a9/a10, a10/a11}
+    \draw[arrow] (\i) -- (\j);
+\end{tikzpicture}
+\end{center}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 15: QUICK REVISION
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Quick Revision -- One-Liners}
+
+\section{50 Key Points for Quick Revision}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item LUMINA = Django 5.1 + DRF + LangGraph AI + 6 Microservices
+    \item \texttt{AUTH\_USER\_MODEL = 'core.CustomUser'} -- Custom user with role, OTP, phone
+    \item JWT authentication via SimpleJWT -- access (1 day) + refresh (1 day)
+    \item Token rotation: har refresh pe naya token pair, purana blacklist
+    \item 6 Models: CustomUser, Product, CartItem, Cart, Order(Item), ContactMessage
+    \item Product.embedding\_text -- AI search ke liye combined text property
+    \item DecimalField for price (not FloatField) -- precision matters in finance
+    \item Cart: OneToOne with User; Order: ForeignKey with User (1:N)
+    \item OrderItem mein price store hota hai (historical preservation)
+    \item 7 Serializers handle data transformation between models and JSON
+    \item SerializerMethodField -- computed fields jo DB mein nahi hain
+    \item write\_only=True for passwords, read\_only=True for IDs and timestamps
+    \item Nested write pattern: items\_input (write) + items (read) dual fields
+    \item create\_user() method password hash karta hai, create() nahi karta
+    \item 12 API views: mix of APIView (manual) and Generic Views
+    \item OTP flow: send-otp $\rightarrow$ verify-otp $\rightarrow$ JWT issued
+    \item AllowAny default permission, override per-view per-method
+    \item IsAdminUser/IsCustomerUser -- custom RBAC permissions
+    \item AI Engine: LangGraph + Groq LLaMA 3.3 70B + Sentence Transformers
+    \item all-MiniLM-L6-v2: 384-dim embeddings, lightweight, CPU-friendly
+    \item Cosine similarity: dot(A,B) / (norm(A) * norm(B))
+    \item Embeddings stored in JSON file (product\_embeddings.json)
+    \item Django Signals auto-update embeddings on product save/delete
+    \item LangGraph StateGraph: agent $\rightarrow$ tools $\rightarrow$ process $\rightarrow$ agent loop
+    \item 6 MCP Tools: search, details, add\_cart, view\_cart, remove, checkout
+    \item @tool decorator: docstring = LLM ko batata hai kab use karna hai
+    \item Conversation memory: in-memory dict, 20 message limit
+    \item Fallback: LangGraph fail $\rightarrow$ direct semantic search $\rightarrow$ default response
+    \item 6 Microservices: Gateway, Auth, Catalog, Order, Payment, Notification
+    \item All microservices use Python http.server (stdlib, no framework)
+    \item API Gateway: reverse proxy, path prefix routing
+    \item Docker Compose: 6 containers, depends\_on for ordering
+    \item run\_microservices.py: subprocess.Popen parallel launch + health check
+    \item Frontend: Vanilla JS SPA, 930-line HTML, 1500-line JS, 66KB CSS
+    \item Triple themes: Light, Dark, Cyberpunk via CSS custom properties
+    \item data-theme attribute change $\rightarrow$ CSS variables switch
+    \item Centralized state object pattern (no framework needed)
+    \item localStorage: auth tokens, favorites, theme preference
+    \item Automatic JWT refresh on 401 response (transparent to user)
+    \item Cart drawer with promo codes: LUMINA10 (10\%), VIP20 (20\%)
+    \item Product Detail Page: hash-based routing, tabs, reviews, specs
+    \item Skeleton loading UI while products fetch
+    \item Swagger UI at /swagger/, ReDoc at /redoc/
+    \item WhiteNoise serves static files in production (no Nginx needed)
+    \item Gunicorn WSGI server for production deployment
+    \item Render.com PaaS deployment with build.sh script
+    \item Middleware order matters: CORS before CommonMiddleware
+    \item ALLOWED\_HOSTS=['*'] -- security risk, fix for production
+    \item No pagination -- should add for scalability
+    \item OTP 123456 backdoor -- must remove for production
+\end{enumerate}
+
+% ═══════════════════════════════════════════════════════════════════════
+% CHAPTER 16: APPENDIX
+% ═══════════════════════════════════════════════════════════════════════
+\chapter{Appendix}
+
+\section{Useful Django Commands}
+
+\begin{codebox}[Django Management Commands]
+\begin{lstlisting}[style=pythonstyle, language=bash]
+# Virtual Environment
+python -m venv venv
+venv\Scripts\activate              # Windows
+source venv/bin/activate           # Linux/Mac
+
+# Dependencies
+pip install -r requirements.txt
+pip freeze > requirements.txt
+
+# Database
+python manage.py makemigrations    # Create migration files
+python manage.py migrate           # Apply migrations
+python manage.py showmigrations    # Show migration status
+
+# Development
+python manage.py runserver 8000    # Start dev server
+python manage.py createsuperuser   # Create admin user
+python manage.py shell             # Interactive Python shell
+
+# Production
+python manage.py collectstatic     # Collect static files
+python manage.py check --deploy    # Security checklist
+
+# Custom
+python manage.py rebuild_embeddings # Rebuild AI embeddings
+\end{lstlisting}
+\end{codebox}
+
+\section{HTTP Status Codes Used}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|c|l|X|}
+\hline
+\textbf{Code} & \textbf{Name} & \textbf{LUMINA mein Use} \\
+\hline
+200 & OK & Successful GET, Login, OTP verify \\
+201 & Created & Order created, Contact message saved \\
+205 & Reset Content & Logout (token blacklisted) \\
+400 & Bad Request & Validation errors, invalid data \\
+401 & Unauthorized & Invalid/expired JWT token \\
+404 & Not Found & Product/User not found \\
+500 & Server Error & AI processing errors \\
+503 & Service Unavailable & Microservice down (Circuit Breaker) \\
+\hline
+\end{tabularx}
+\caption{HTTP Status Code Reference}
+\end{table}
+
+\section{Glossary}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\small
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Term} & \textbf{Meaning (Hinglish)} \\
+\hline
+DRF & Django REST Framework -- Django ke upar REST API banana \\
+JWT & JSON Web Token -- stateless authentication token \\
+ORM & Object-Relational Mapping -- Python objects se DB access \\
+CORS & Cross-Origin Resource Sharing -- alag domain se API access \\
+WSGI & Web Server Gateway Interface -- Python web server protocol \\
+SPA & Single Page Application -- ek hi page load, JS se render \\
+MCP & Model Context Protocol -- LLM tools interface standard \\
+LLM & Large Language Model -- AI language models (GPT, LLaMA) \\
+Vector Embedding & Text ka numerical representation (array of floats) \\
+Cosine Similarity & Do vectors ke beech angle-based similarity measure \\
+Middleware & Request/Response ke beech processing layer \\
+Serializer & Data format converter (Python $\leftrightarrow$ JSON) \\
+Migration & Database schema changes ka version control \\
+Signal & Django ka event system (observer pattern) \\
+Throttling & API request rate limiting \\
+\hline
+\end{tabularx}
+\caption{Glossary of Key Terms}
+\end{table}
+
+\vfill
+\begin{center}
+\begin{tikzpicture}
+\node[fill=luminapurple, text=white, rounded corners=10pt, minimum width=10cm, minimum height=1.5cm, font=\Large\bfseries] {LUMINA Notes Complete -- All the Best!};
+\end{tikzpicture}
+
+\vspace{0.5cm}
+{\large\textcolor{luminagray}{Built with \LaTeX\ | Author: Priyanshu Mishra | \today}}
+\end{center}
+
+\end{document}

@@ -1,74 +1,128 @@
 # ✦ LUMINA — Full-Stack E-Commerce & Microservices Ecosystem
 
 [![Author](https://img.shields.io/badge/Author-Priyanshu%20Mishra-brightgreen?style=for-the-badge&logo=github)](https://github.com/priyanshu967025)
-[![Framework](https://img.shields.io/badge/Backend-Django%205.1%20%7C%20DRF-092E20?style=for-the-badge&logo=django)](https://www.djangoproject.com/)
+[![Backend](https://img.shields.io/badge/Backend-Django%205.1%20%7C%20DRF-092E20?style=for-the-badge&logo=django)](https://www.djangoproject.com/)
+[![AI Engine](https://img.shields.io/badge/AI%20Engine-LangGraph%20%7C%20Groq%20LLaMA%203.3%2070B-7C3AED?style=for-the-badge&logo=openai)](https://groq.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-6--Microservice%20Ecosystem-blueviolet?style=for-the-badge)](#-microservices-architecture)
+[![API Docs](https://img.shields.io/badge/API%20Docs-Swagger%20UI%20%7C%20ReDoc-009688?style=for-the-badge&logo=swagger)](http://127.0.0.1:8000/swagger/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
-**LUMINA** is a production-ready, high-performance E-Commerce platform built from scratch by **Priyanshu Mishra**. It combines a monolithic Django REST Framework core with a 6-microservice distributed backend architecture, obsidian dark glassmorphism UI, dedicated Product Detail Pages (PDP), OTP user registration, real-time order history tracking, and 100% fail-safe payment authorization.
+**LUMINA** is an enterprise-grade, high-performance E-Commerce & AI Shopping platform built from scratch by **Priyanshu Mishra**. It features a monolithic **Django REST Framework** backend, an **AI Shopping Assistant** (powered by **LangGraph**, **Groq LLaMA 3.3 70B**, and **Sentence Transformers**), an **Obsidian Dark Glassmorphism SPA Frontend**, and a parallel **6-Microservice Distributed Ecosystem** orchestrated via Docker & Python.
 
 ---
 
-## 🌟 Key Features & Highlights
+## 📸 Live Application Preview
 
-### 🎨 Frontend & User Experience (UX)
-- **Obsidian Dark Glassmorphism Design**: Custom luxury dark UI with vibrant neon accents, glassmorphic cards, smooth micro-interactions, and zero browser defaults.
-- **Dedicated Product Detail Pages (PDP)**: Hash-based routing (`#product-<id>`), multi-angle thumbnail gallery, interactive technical specs table, verified customer reviews, and quick buy options.
-- **User Profile & Order History Dashboard**: Modal dashboard displaying live stats (total orders, total spent in **₹**, primary address, VIP status) and itemized past order history.
-- **📲 Two-Step OTP Registration**: 6-digit OTP code dispatch and verification flow integrated with JWT token issuance (`POST /api/register/send-otp/` & `/verify-otp/`).
-- **💳 100% Fail-Safe Payment Authorization**: Multi-step payment processing dialog (UPI/QR, Cards, NetBanking, COD) with automatic fallback handling and GST Tax Invoice generation.
-- **✉️ Contact Us Support**: Embedded customer support modal saving inquiries directly to the backend (`POST /api/contact/`).
-
-### ⚙️ Backend Architecture & APIs
-- **Django REST Framework Core**: Full CRUD operations for Catalog, Cart, Orders, Users, and Contact inquiries.
-- **SimpleJWT Authentication**: Secure JSON Web Token authentication with custom user model (`CustomUser`), role permissions, and token refresh mechanism.
-- **Indian Rupee (₹) Localization**: All pricing, subtotal, GST calculations (18%), and promo discounts formatted in INR.
+![LUMINA Live Application Banner](ecommerce/static/images/lumina_preview.png)
 
 ---
 
-## 🏗️ Microservices Architecture
+## 🌟 Key Features & Architecture Highlights
 
-In addition to the Django monolithic backend, **LUMINA** includes a 6-microservice distributed ecosystem located in `ecommerce/services/` and orchestrated via `run_microservices.py` & `docker-compose.yml`:
+### 🤖 Gen AI Shopping Assistant & Semantic Search
+- **LangGraph Multi-Step Reasoning**: AI Agent powered by `llama-3.3-70b-versatile` that reasons over user queries, executes callable **MCP (Model Context Protocol) tools**, and manages shopping cart actions.
+- **Vector Embedding Engine**: Built using `sentence-transformers/all-MiniLM-L6-v2` to compute **384-dimensional cosine similarity embeddings** for instant natural language semantic search (e.g., *"headphones under 3000"*).
+- **Auto-Updating Embedding Index**: Integrated with Django Signals (`post_save` & `post_delete`) to keep vector embeddings in sync with product updates.
 
+### 🎨 Obsidian Dark Glassmorphism Frontend (SPA)
+- **Modern Design System**: Built with modern Vanilla CSS3 custom properties, glassmorphism cards, glowing neon accents, and responsive layout.
+- **Triple Theme Switcher**: Instant switching between **Light ☀️**, **Dark 🌙**, and **Cyberpunk ⚡** modes without page reload.
+- **Dedicated Product Detail Pages (PDP)**: Hash-based routing (`#product-<id>`), multi-angle gallery, technical specs, customer reviews, and quick buy options.
+- **Interactive Drawer Controls**: Slide-out Shopping Bag with promo discounts (`LUMINA10`, `VIP20`), free shipping progress bar, and floating AI chat panel.
+
+### ⚙️ Production Backend & APIs
+- **SimpleJWT Authentication**: Secure JSON Web Token auth with token rotation, refresh mechanisms, and token blacklisting on logout.
+- **Two-Step OTP Registration**: 6-digit OTP verification flow (`/api/register/send-otp/` & `/verify-otp/`).
+- **Interactive Swagger UI & ReDoc**: Complete OpenAPI 2.0 interactive API documentation at `/swagger/` and `/redoc/`.
+
+---
+
+## 🖼️ Product Showcase Gallery
+
+| Sequoia Musico ANC | Surface Spatial Headset | X-Bud Pro Wireless |
+| :---: | :---: | :---: |
+| ![Sequoia Musico](ecommerce/static/images/hero_headphones.png) | ![Surface Headset](ecommerce/static/images/spatial_headset.png) | ![X-Bud Earbuds](ecommerce/static/images/xbud_earbuds.png) |
+| *Active Noise Cancellation* | *3D Spatial Audio Tracking* | *Ergonomic True-Wireless* |
+
+---
+
+## 🏗️ System Architecture Diagrams
+
+### 1. High-Level Hybrid System Architecture
+
+```mermaid
+graph TD
+    Client["💻 Client Frontend (Vanilla JS SPA)"]
+    
+    subgraph Django Monolith ["Django REST Framework Backend (Port 8000)"]
+        API["Django REST API (/api/*)"]
+        AUTH["SimpleJWT Auth & CustomUser"]
+        ORM["Django ORM Models"]
+        DB[("SQLite3 / PostgreSQL")]
+    end
+
+    subgraph AIEngine ["AI Engine Module"]
+        AGENT["LangGraph Agent (StateGraph)"]
+        EMBED["Sentence Transformers (all-MiniLM-L6-v2)"]
+        LLM["Groq Cloud LLM (LLaMA 3.3 70B)"]
+    end
+
+    Client -->|REST Requests| API
+    API --> AUTH
+    API --> ORM
+    ORM --> DB
+    API -->|AI Chat / Search| AGENT
+    AGENT --> EMBED
+    AGENT --> LLM
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                      LUMINA FRONTEND CLIENT                     │
-└────────────────────────────────┘────────────────────────────────┘
-                                 │
-                                 ▼ (Port 8085)
-                   ┌───────────────────────────┐
-                   │    API GATEWAY SERVICE    │
-                   └─────────────┬─────────────┘
-                                 │
-         ┌───────────────────────┼───────────────────────┐
-         │                       │                       │
-         ▼ (Port 8001)           ▼ (Port 8002)           ▼ (Port 8003)
-  ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
-  │ AUTH SERVICE │        │CATALOG SERVICE│       │ ORDER SERVICE│
-  └──────────────┘        └──────────────┘        └──────────────┘
-         │                       │                       │
-         ▼ (Port 8004)           ▼ (Port 8005)           │
-  ┌──────────────┐        ┌──────────────┐               │
-  │PAYMENT SERVICE│       │ NOTIFICATION │               │
-  └──────────────┘        └──────────────┘               │
-```
-
-1. **API Gateway** (`Port 8085`): Reverse proxy routing client requests to backend microservices.
-2. **Auth Service** (`Port 8001`): Microservice handling token verification and auth sessions.
-3. **Catalog Service** (`Port 8002`): High-speed product retrieval and inventory query service.
-4. **Order Service** (`Port 8003`): Order creation and order lifecycle management.
-5. **Payment Service** (`Port 8004`): Payment gateway authorization and transaction status verification.
-6. **Notification Service** (`Port 8005`): Dispatches SMS/Email OTP codes and order receipts.
 
 ---
 
-## 🛠️ Tech Stack & Tools
+### 2. 6-Microservice Distributed Architecture
 
-- **Core Backend**: Python 3.12, Django 5.1, Django REST Framework
-- **Authentication**: SimpleJWT, PyJWT
-- **Frontend**: HTML5, Vanilla JavaScript (ES6+), Modern Vanilla CSS3 (Custom Variables, Flexbox, CSS Grid)
-- **Database**: SQLite3 / PostgreSQL
-- **Orchestration**: Docker, Docker Compose, Python Multi-Process Orchestrator (`run_microservices.py`)
+In addition to the Monolithic core, **LUMINA** includes a standalone **6-Microservice Distributed Architecture** located in `ecommerce/services/` for cloud scalability and containerized deployment:
+
+```mermaid
+graph TD
+    Client["Client Request"] --> Gateway["API Gateway Service (Port 8085)"]
+    
+    Gateway -->|/services/auth| Auth["Auth Microservice (Port 8001)"]
+    Gateway -->|/services/catalog| Catalog["Catalog Microservice (Port 8002)"]
+    Gateway -->|/services/order| Order["Order Microservice (Port 8003)"]
+    
+    Auth -->|Authorize| Payment["Payment Microservice (Port 8004)"]
+    Order -->|Events| Notif["Notification Microservice (Port 8005)"]
+```
+
+| Microservice | Port | Responsibilities |
+| :--- | :---: | :--- |
+| **API Gateway** | `8085` | Reverse proxy routing, header propagation, circuit breaker simulation |
+| **Auth Service** | `8001` | User registration, authentication, JWT token issuance |
+| **Catalog Service** | `8002` | High-speed product retrieval & real-time inventory query |
+| **Order Service** | `8003` | Order creation, GST calculation (18%), checkout management |
+| **Payment Service** | `8004` | Payment authorization (UPI, Cards, NetBanking, COD) & receipts |
+| **Notification Service**| `8005` | Async dispatch of email order receipts & SMS alerts |
+
+---
+
+## 📜 Interactive API Documentation
+
+LUMINA provides full interactive API documentation automatically generated via `drf-yasg`:
+
+- **Swagger UI**: [`http://127.0.0.1:8000/swagger/`](http://127.0.0.1:8000/swagger/) *(Interactive API testing with Bearer authorization)*
+- **ReDoc View**: [`http://127.0.0.1:8000/redoc/`](http://127.0.0.1:8000/redoc/) *(Clean 3-column specification viewer)*
+
+---
+
+## 🛠️ Tech Stack
+
+- **Backend**: Python 3.12, Django 5.1, Django REST Framework
+- **AI & ML**: LangGraph, LangChain, Groq LLaMA 3.3 70B, Sentence Transformers, NumPy
+- **Authentication**: SimpleJWT, PyJWT, OTP Code Verification
+- **Frontend**: HTML5, Vanilla JavaScript (ES6+), Modern Vanilla CSS3 (Custom Variables, Flexbox, Grid)
+- **Database**: SQLite3 (Development) / PostgreSQL (Production)
+- **API Docs**: drf-yasg (OpenAPI 2.0 / Swagger UI)
+- **Deployment & Orchestration**: Docker, Docker Compose, Gunicorn, WhiteNoise, Process Orchestrator (`run_microservices.py`)
 
 ---
 
@@ -83,54 +137,57 @@ cd drf-ecommerce-platform/ecommerce
 ### 2. Set Up Virtual Environment & Dependencies
 ```bash
 python -m venv venv
+
 # On Windows:
 venv\Scripts\activate
+
 # On Linux/macOS:
 source venv/bin/activate
 
 pip install -r requirements.txt
 ```
 
-### 3. Database Migrations
+### 3. Configure Environment Variables
+Create a `.env` file inside the `ecommerce/` directory:
+```env
+GROQ_API_KEY=your_groq_api_key_here
+DJANGO_SECRET_KEY=your_secret_key_here
+DEBUG=True
+```
+
+### 4. Run Migrations & Launch Monolith Server
 ```bash
 python manage.py makemigrations
 python manage.py migrate
-```
-
-### 4. Run Development Server
-```bash
 python manage.py runserver 127.0.0.1:8000
 ```
-Open **`http://127.0.0.1:8000/`** in your browser to view the application.
+Open **`http://127.0.0.1:8000/`** in your browser.
 
-### 5. Launch 6-Microservice Ecosystem (Optional)
+### 5. Launch 6-Microservice Distributed Ecosystem (Optional)
 ```bash
+# Option A: Python Orchestrator
 python run_microservices.py
-# Or using Docker Compose:
+
+# Option B: Docker Compose
 docker-compose up --build
 ```
 
 ---
 
-## 🧪 Automated End-to-End Test Suite
+## 📘 Comprehensive Study Notes PDF
 
-Run the full automated verification test suite covering catalog, OTP auth, checkout, profile, and contact APIs:
-```bash
-python -c "
-import urllib.request, json
-BASE = 'http://127.0.0.1:8000/api'
-print('Catalog Check:', len(json.loads(urllib.request.urlopen(BASE + '/products/').read())))
-"
-```
+Detailed 65-page study notes in Hinglish covering full architecture, model diagrams, DRF serializers, AI engine mechanics, 200+ interview questions, and system design patterns are included:
+- **LaTeX Source**: `LUMINA_Project_Notes.tex`
+- **Compiled PDF**: `LUMINA_Project_Notes.pdf`
 
 ---
 
-## 👨‍💻 Developer & Author
+## 👨‍💻 Author & Developer
 
 **Priyanshu Mishra**
 - **GitHub**: [@priyanshu967025](https://github.com/priyanshu967025)
 - **Email**: priyanshumis75@gmail.com
-- **Project Repository**: [drf-ecommerce-platform](https://github.com/priyanshu967025/drf-ecommerce-platform)
+- **Repository**: [drf-ecommerce-platform](https://github.com/priyanshu967025/drf-ecommerce-platform)
 
 ---
 
